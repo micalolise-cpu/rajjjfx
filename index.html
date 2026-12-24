@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>রানিং ট্র্যাকার প্রো</title>
+<meta name="description" content="রানিং ট্র্যাকার প্রো — ব্যক্তিগত রানিং ট্র্যাকার অ্যাপ (rajjjfx)। সাপ্তাহিক ভলিউম, প্রেডিকশন, বেস্ট এফোর্টস, গোল রিং, শেয়ার কার্ড ও বাংলা PDF রিপোর্ট।">
+<meta name="theme-color" content="#080C11">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="রানিং ট্র্যাকার">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080C11;--card:#111922;--ink:#EEF3F6;--mute:#8A9BA6;--line:#22303C;--teal:#19D3B5;--blue:#4C8DFF;--vio:#9B6BFF;--org:#FF7A2F;--pink:#FF4D8D;--gold:#FFC83D;--lime:#9BE15D;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#EEF2F5;--card:#fff;--ink:#101B23;--mute:#5E6F7A;--line:#D8E0E5}}
+:root[data-theme="light"]{--bg:#EEF2F5;--card:#fff;--ink:#101B23;--mute:#5E6F7A;--line:#D8E0E5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif;line-height:1.45;overflow-x:hidden}
+.blob{position:fixed;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+.b1{background:#2563eb;top:-30vmax;left:-25vmax}.b2{background:#db2777;bottom:-35vmax;right:-30vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.15)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:16px 14px 110px}
+.num,.rv{font-family:'Sora','Hind Siliguri',sans-serif}
+h1{font-size:20px;margin:2px 0 12px;display:flex;align-items:center;gap:8px}
+h1 i{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+section{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c,var(--line));border-radius:14px;padding:14px;margin-bottom:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:15px}
+.hd span{color:var(--c);display:flex;align-items:center;gap:7px}.hd span:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.hd small{font-weight:400;color:var(--mute);font-size:12px}
+.hero{border:0;color:#fff;background:linear-gradient(120deg,#0f766e,#2563eb,#7c3aed,#db2777,#ea580c);background-size:320% 320%;animation:shift 14s ease infinite;padding:18px}
+@keyframes shift{50%{background-position:100% 50%}}
+.hero .lab{opacity:.85;font-size:14px}
+.big{font-size:56px;font-weight:700;line-height:1.1}.big small{font-size:18px;font-weight:500;opacity:.85}
+.chg{display:inline-block;background:rgba(0,0,0,.28);border-radius:20px;padding:2px 12px;font-size:14px;margin:4px 0 12px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini div{background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px}.mini b{display:block;font-size:18px}.mini span{font-size:12px;opacity:.85}
+.warn{background:rgba(255,200,61,.14);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.chips{display:flex;gap:6px;margin-bottom:10px}
+.chip{background:var(--bg);color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:3px 14px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--c);border-color:var(--c);color:#06121A;font-weight:700}
+.pred{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pv{font-size:40px;font-weight:700;line-height:1}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin-left:6px;vertical-align:middle}
+.good{background:rgba(155,225,93,.18);color:var(--lime)}.bad{background:rgba(255,122,47,.18);color:var(--org)}
+.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.medals div{background:var(--bg);border-radius:12px;padding:10px 4px;border-bottom:3px solid var(--m)}
+.medals i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--m);color:#1a1200;font-style:normal;font-weight:700;font-size:13px}
+.medals b{display:block;font-size:19px;margin-top:4px}.medals span{font-size:12px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.two section{margin:0}
+.ring{width:96px;display:block;margin:0 auto}.rv{font-size:22px;font-weight:700;fill:var(--ink)}
+.arc{transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)}
+.sub{text-align:center;font-size:12px;color:var(--mute)}
+.gin{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:6px;font-size:12px;color:var(--mute)}
+.gin input{width:48px;padding:3px;text-align:center}
+.drow{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:8px 0 4px}.drow b{color:var(--ink)}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;justify-items:center;height:26px}
+.dot{border-radius:50%;display:block}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.re{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}.re b{font-size:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid b{display:block;font-size:19px}.grid span{font-size:12px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.go .bar{transform:scaleY(1)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease}.go .draw{stroke-dashoffset:0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border:0}
+.row small{color:var(--mute)}.pill{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;margin-left:6px;color:#06121A;font-weight:700}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px}
+.del{background:none;color:var(--mute);font-size:20px;padding:0 6px}
+.link{background:none;color:var(--blue);text-decoration:underline;padding:4px 8px;font-size:13px}
+.empty{color:var(--mute);font-size:14px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;width:60px;height:60px;border-radius:50%;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--org),var(--pink));box-shadow:0 8px 24px rgba(255,77,141,.4)}
+.sheet{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.6);display:none;align-items:flex-end}.sheet.open{display:flex}
+.sheet form{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;border-top:3px solid var(--org)}
+.sheet h2{grid-column:1/-1;margin:0;font-size:17px}.sheet .w{grid-column:1/-1}
+label{font-size:12px;color:var(--mute);display:block}
+input,select{width:100%;font:inherit;font-size:16px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--org)}
+.save{grid-column:1/-1;padding:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--teal),var(--blue))}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+textarea{width:100%;font:inherit;font-size:14px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}.cal i{font-style:normal;border-radius:8px;padding:7px 0;background:var(--bg);color:var(--mute)}.cal b{color:var(--mute);font-weight:400}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;text-align:center}.badges div{background:var(--bg);border-radius:10px;padding:8px 2px;font-size:11px;line-height:1.3}.badges span{font-size:26px;display:block}.badges .lk{opacity:.28;filter:grayscale(1)}
+.pb{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:8px}.pb div{height:100%;background:linear-gradient(90deg,var(--teal),var(--lime))}
+.ovb{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow-y:auto;border-top:3px solid var(--gold)}.ovb h2{margin:0 0 10px;font-size:18px}
+.chk{background:repeating-conic-gradient(#555 0 25%,#777 0 50%) 50%/20px 20px;border-radius:12px;margin:8px 0;text-align:center}.chk img{max-height:56vh;max-width:100%;display:inline-block}
+.row[data-edit]{cursor:pointer}
+.fab2{position:fixed;right:24px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:5;width:48px;height:48px;border-radius:50%;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--vio));box-shadow:0 6px 18px rgba(76,141,255,.45);display:none}.fab2.on{display:block}
+.msgs{max-height:42vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}.m{padding:9px 12px;border-radius:14px;font-size:15px;white-space:pre-wrap;max-width:90%;line-height:1.5}.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--teal),var(--blue));color:#06121A}.m.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.crow{display:flex;gap:6px;align-items:center}.crow input{flex:1}
+#ov{z-index:30}
+.shov{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.shov.open{display:flex}
+.shh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.shh b{flex:1;font-size:17px}.shh button{background:none;color:var(--mute);font-size:24px;padding:0 6px}
+.shb{flex:1;overflow-y:auto;padding:14px}.shf{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.drop{border:2px dashed var(--line);border-radius:16px;text-align:center;padding:30px 14px;background:linear-gradient(135deg,rgba(25,211,181,.08),rgba(155,107,255,.08))}.drop i{font-style:normal;font-size:44px;display:block}
+.gbtn{display:block;width:100%;padding:13px;border-radius:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--org),var(--pink));font-size:16px;text-align:center}.gbtn.tl{background:linear-gradient(135deg,var(--teal),var(--blue));color:#06121A}.gbtn[disabled]{opacity:.4}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.th{position:relative;width:72px;height:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:0}
+.th.scan:after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(25,211,181,.75),transparent);animation:scan 1.4s ease-in-out infinite}@keyframes scan{0%{top:-30%}100%{top:100%}}
+.steps{margin-top:18px}.stp{display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--mute);font-size:15px}.stp i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px}.stp.on,.stp.ok{color:var(--ink)}.stp.on i{border-color:var(--teal);animation:pulse 1s infinite}.stp.ok i{background:var(--teal);border-color:var(--teal);color:#06121A}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(25,211,181,.2)}}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.sum span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px}
+.rc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:12px;margin-bottom:10px;animation:rise .4s ease both}.rc.warn{border-left-color:var(--gold)}.rc.dup{border-left-color:#6b7b86;opacity:.7}.rc.off{opacity:.45}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.rt{display:flex;align-items:center;gap:10px;cursor:pointer}.rt .bg{font-size:26px;font-weight:700;line-height:1.15}.rt .bg small{font-size:14px;color:var(--mute);font-weight:500}.rm{font-size:13px;color:var(--mute);margin-top:3px}
+.tg{position:relative;width:46px;height:27px;border-radius:14px;background:var(--line);margin-left:auto;flex:none;padding:0}.tg:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s}.tg.on{background:var(--teal)}.tg.on:after{transform:translateX(19px)}
+.ed{display:none;margin-top:10px;gap:6px;flex-wrap:wrap}.rc.open .ed{display:flex}.ed input,.ed select{flex:1;min-width:30%}
+.done{text-align:center;padding-top:26px}.done svg{width:120px;height:120px}.done circle,.done path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .7s ease forwards}.done path{animation-duration:.5s;animation-delay:.6s}@keyframes dr{to{stroke-dashoffset:0}}.done h1{font-size:40px;margin:14px 0 4px;justify-content:center}
+.lsum{display:flex;justify-content:space-between;align-items:center;gap:10px}.lsum b{font-size:18px}.lbtn{width:auto;padding:10px 16px;font-size:15px;white-space:nowrap}
+.rn{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--tc);border-radius:12px;padding:10px 6px 10px 12px;margin-bottom:8px;cursor:pointer}
+.rn .rl{flex:1;min-width:0}.rn .rb{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rk{font-size:24px;font-weight:700;line-height:1.15}.rk small{font-size:13px;color:var(--mute);font-weight:500}.rtm{font-size:19px;font-weight:600;color:var(--tc)}
+.rd{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.7}.ra{display:flex;flex:none}.ic{background:none;font-size:20px;padding:8px 7px;border-radius:8px}
+.mdl{position:relative;cursor:pointer}.mdl em{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px;opacity:.85}
+.inst{display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(25,211,181,.12);border:1px solid var(--teal);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}.inst.on{display:flex}.inst button{background:linear-gradient(135deg,var(--teal),var(--blue));color:#06121A;font-weight:700;padding:7px 14px;border-radius:20px;font-size:13px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<h1><i></i>রানিং ট্র্যাকার প্রো</h1>
+<div class="inst" id="inst"><span>📲 ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে রাখো</span><button type="button" id="instbtn">ইনস্টল</button></div>
+<div id="app"></div>
+</main>
+<button class="fab2 on" id="coachbtn" aria-label="কোচ ও PDF রিপোর্ট">🤖</button>
+<button class="fab" id="fab" aria-label="নতুন রান যোগ করো">+</button>
+<div class="sheet" id="sheet"><form id="f">
+<h2 id="sh">নতুন রান যোগ করো</h2>
+<div style="grid-column:span 2"><label for="d">তারিখ</label><input type="date" id="d" required></div>
+<div><label for="k">দূরত্ব (কিমি)</label><input type="number" id="k" step="0.01" min="0.1" required></div>
+<div class="w"><label>সময় (ঘণ্টা : মিনিট : সেকেন্ড)</label><div style="display:flex;gap:6px"><input type="number" id="th" min="0" placeholder="ঘণ্টা" inputmode="numeric"><input type="number" id="tm" min="0" placeholder="মিনিট" inputmode="numeric"><input type="number" id="ts" min="0" placeholder="সেকেন্ড" inputmode="numeric"></div><div class="hint" id="terr" style="color:var(--org)"></div></div>
+<div class="w"><label for="t">রানের ধরন</label><select id="t"><option value="easy">ইজি</option><option value="tempo">টেম্পো</option><option value="long">লং রান</option><option value="race">রেস</option><option value="workout">ওয়ার্কআউট</option><option value="interval">ইন্টারভাল</option></select></div>
+<div class="w"><label for="e">কষ্ট কেমন লাগল: <b id="ev">5</b>/10</label><input type="range" id="e" min="1" max="10" value="5"></div>
+<button class="save" type="submit">রান সেভ করো</button>
+<button class="link w" type="button" data-shot="1">📷 স্ক্রিনশট থেকে যোগ করো</button>
+</form></div>
+
+<div class="shov" id="shov"></div>
+<div class="sheet" id="ov"><div class="ovb" id="ovb"></div></div>
+<script>
+var KEY='runs-v2',GK='goals-v2',SK='shoes-v2',CK='coach-v1';
+var runs=[],goals={r:4,k:30,m:100,dd:5},shoes=[],predD=5,beD=5,editId=null,showAll=false,ftype='all',q='',calM=null,recCards=[],curCard=null,curKind='run',curDesign='ticket',curBg='clear',curMonth=null,curCv=null,listOpen=false,bestList=[];
+var TY={easy:['ইজি','var(--teal)'],tempo:['টেম্পো','var(--org)'],long:['লং','var(--vio)'],race:['রেস','var(--pink)'],workout:['ওয়ার্কআউট','var(--blue)'],interval:['ইন্টারভাল','var(--gold)']};
+function $(i){return document.getElementById(i)}
+function load(){try{var rs=JSON.parse(localStorage.getItem(KEY));runs=Array.isArray(rs)?rs:[];var g=JSON.parse(localStorage.getItem(GK));if(g&&typeof g==='object')goals=Object.assign(goals,g);var sh=JSON.parse(localStorage.getItem(SK));shoes=Array.isArray(sh)?sh:[]}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(runs));localStorage.setItem(GK,JSON.stringify(goals));localStorage.setItem(SK,JSON.stringify(shoes))}catch(e){}}
+function p2(n){return String(n).padStart(2,'0')}
+function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function add(s,n){var d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)}
+function mon(s){var d=new Date(s+'T00:00:00');return add(s,-((d.getDay()+6)%7))}
+function ft(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+p2(m):m)+':'+p2(s%60)}
+function pc(k,m){return k>0?ft(m*60/k):'–'}
+function dl(m){var h=Math.floor(m/60);return h?h+'ঘ '+Math.round(m%60)+'মি':Math.round(m)+'মি'}
+function dle(m){var h=Math.floor(m/60),mm=Math.round(m%60);return h?h+'h '+mm+'m':mm+'m'}
+function f1(n){return Math.round(n*10)/10}
+function f2(n){return Math.round(n*100)/100}
+function NR(r){return r.t==='workout'||r.t==='interval'}
+function KL(D){return D===21.1?'21K':D+'K'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var T0=iso(new Date()),W0=mon(T0);
+function inR(a,b){return runs.filter(function(r){return r.d>=a&&r.d<=b})}
+function wk(i){var s=add(W0,-7*i),rs=inR(s,add(s,6)),k=0,m=0;rs.forEach(function(r){k+=r.k;m+=r.m});return{s:s,rs:rs,k:k,m:m,n:rs.length}}
+function sc(r){return r.m*(r.e||5)/4}
+function predict(D,at){var best=null;inR(add(at,-29),at).forEach(function(r){if(r.k<1.5||NR(r))return;var t=r.m*60*Math.pow(D/r.k,1.06);if(best===null||t<best)best=t});return best}
+function bestOf(a,D){var b=null;a.forEach(function(r){if(r.k<D||NR(r))return;var t=r.m*60*D/r.k;if(b===null||t<b)b=t});return b}
+function recs(r,old){var o=[];if(NR(r))return o;old=old.filter(function(x){return !NR(x)});[1,3,5,10,15,21.1].forEach(function(D){if(r.k<D)return;var t=r.m*60*D/r.k,p=bestOf(old,D);if(p===null||t<p)o.push({title:KL(D)+' PR',D:D,time:ft(t),delta:p===null?0:p-t,est:r.k>D+0.05,r:r})});var lg=Math.max.apply(null,old.map(function(x){return x.k}).concat([0]));if(old.length&&r.k>lg)o.push({title:'Longest Run',time:f2(r.k)+' km',delta:0,r:r});return o}
+function streak(){var ds={};runs.forEach(function(r){ds[r.d]=1});var d=ds[T0]?T0:add(T0,-1),n=0;while(ds[d]){n++;d=add(d,-1)}return n}
+function bestStreak(){var ds=Object.keys(runs.reduce(function(o,r){o[r.d]=1;return o},{})).sort(),b=0,c=0,p=null;ds.forEach(function(d){c=(p&&add(p,1)===d)?c+1:1;if(c>b)b=c;p=d});return b}
+function streakWeeks(){var w={};runs.forEach(function(r){var k=mon(r.d);w[k]=(w[k]||0)+1});var k=W0;if(!w[k])k=add(W0,-7);var n=0,a=0;while(w[k]){n++;a+=w[k];k=add(k,-7)}return{n:n,weeks:n,acts:a}}
+function ring(p,col,v,sub){p=Math.max(0,Math.min(1,p||0));return'<svg viewBox="0 0 100 100" class="ring"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="40" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" data-off="'+251.3*(1-p)+'" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" class="rv">'+v+'</text></svg><div class="sub">'+sub+'</div>'}
+function chips(arr,cur,fn){return'<div class="chips">'+arr.map(function(a){return'<button class="chip'+(a[0]==cur?' on':'')+'" data-'+fn+'="'+a[0]+'">'+a[1]+'</button>'}).join('')+'</div>'}
+function card(c,t,r,body,cls){return'<section style="--c:'+c+'"'+(cls?' class="'+cls+'"':'')+'><div class="hd"><span>'+t+'</span><small>'+(r||'')+'</small></div>'+body+'</section>'}
+
+function hero(){
+  var c=wk(0),p=wk(1),h='';
+  var chg=p.k>0?(c.k>=p.k?'▲ ':'▼ ')+Math.abs(Math.round((c.k-p.k)/p.k*100))+'% গত সপ্তাহের চেয়ে':(c.k?'গত সপ্তাহে রান ছিল না':'এই সপ্তাহে এখনো রান নেই');
+  h+='<section class="hero"><div class="lab">এই সপ্তাহের ভলিউম</div><div class="big num"><span data-n="'+f1(c.k)+'" data-dec="1">0</span><small> কিমি</small></div><div class="chg">'+chg+'</div><div class="mini"><div><b class="num">'+c.n+'</b><span>রান</span></div><div><b class="num">'+dl(c.m)+'</b><span>সময়</span></div><div><b class="num">'+(c.k?pc(c.k,c.m):'–')+'</b><span>গড় পেস/কিমি</span></div></div></section>';
+  if(p.k>0&&c.k>p.k*1.1)h+='<div class="warn">⚠ এই সপ্তাহে ভলিউম গত সপ্তাহের চেয়ে ১০%-এর বেশি বেড়েছে ('+f1(c.k)+' বনাম '+f1(p.k)+' কিমি)। ইনজুরি এড়াতে বাকি দিনগুলো হালকা রাখো।</div>';
+  return h;
+}
+function predCard(){
+  var D=predD,pts=[],i,v;
+  for(i=4;i>=0;i--){v=predict(D,add(T0,-7*i));if(v!==null)pts.push(v)}
+  var cur=predict(D,T0),lab={5:'5K',10:'10K',21.1:'হাফ ম্যারাথন'}[D],b;
+  if(cur===null)b='<div class="empty">প্রেডিকশনের জন্য গত ৩০ দিনে ১.৫ কিমির বেশি অন্তত একটা রান লাগবে।</div>';
+  else{
+    var d=pts.length>1?cur-pts[0]:0,sp='';
+    if(pts.length>1){var lo=Math.min.apply(null,pts),hi=Math.max.apply(null,pts)||1,rg=(hi-lo)||1,ptsStr=pts.map(function(y,j){return(10+j*(130/(pts.length-1)))+','+(8+(y-lo)/rg*44)}).join(' ');
+      sp='<svg viewBox="0 0 150 60" style="width:150px"><polyline class="draw" pathLength="1" points="'+ptsStr+'" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+ptsStr.split(' ').pop().split(',')[0]+'" cy="'+ptsStr.split(' ').pop().split(',')[1]+'" r="5" fill="var(--blue)"/></svg>'}
+    b='<div class="pred"><div><div style="color:var(--mute);font-size:13px">'+lab+'</div><span class="pv num">'+ft(cur)+'</span>'+(pts.length>1?'<span class="tag '+(d<=0?'good">▼ ':'bad">▲ ')+ft(Math.abs(d))+'</span>':'')+'</div>'+sp+'</div>'}
+  return card('var(--blue)','পারফরম্যান্স প্রেডিকশন','গত ৩০ দিনের সেরা রান থেকে',chips([[5,'5K'],[10,'10K'],[21.1,'হাফ']],D,'pd')+b);
+}
+function prHist(D){
+  var rs=runs.filter(function(r){return r.k>=D&&!NR(r)}).sort(function(a,b){return a.d<b.d?-1:1}),best=null,o=[];
+  rs.forEach(function(r){var t=r.m*60*D/r.k;if(best===null||t<best){best=t;o.push([r.d,t])}});
+  if(!o.length)return'';
+  return'<div class="drow" style="margin-top:12px"><span>PR ইতিহাস</span><button class="link" data-bestsh="'+D+'">📤 কার্ড বানাও</button></div>'+o.slice(-5).reverse().map(function(x){return'<div class="drow"><span>'+esc(x[0])+'</span><b class="num">'+ft(x[1])+'</b></div>'}).join('');
+}
+function bestCard(){
+  var D=beD,l=runs.filter(function(r){return r.k>=D&&!NR(r)}).map(function(r){return{t:r.m*60*D/r.k,d:r.d,r:r}}).sort(function(a,b){return a.t-b.t}).slice(0,3);
+  bestList=l.map(function(x){return{D:D,t:x.t,r:x.r,best:l[0].t,second:l[1]?l[1].t:null}});
+  var cols=['var(--gold)','#B8C4CC','#D08A52'],ls=['PR','2','3'],b;
+  if(!l.length)b='<div class="empty">'+D+' কিমি বা তার বেশি দূরত্বের একটা রান করলে এখানে সেরা টাইম আসবে।</div>';
+  else b='<div class="medals">'+l.map(function(x,i){return'<div class="mdl" style="--m:'+cols[i]+'" data-medal="'+i+'" role="button" tabindex="0" aria-label="শেয়ার কার্ড বানাও"><em>📤</em><i>'+ls[i]+'</i><b class="num">'+ft(x.t)+'</b><span>'+esc(x.d.slice(5).replace('-','/'))+'</span></div>'}).join('')+'</div><div class="hint">বাক্সে ট্যাপ করলে শেয়ার কার্ড খুলবে।</div>';
+  return card('var(--gold)','বেস্ট এফোর্টস','গড় গতি থেকে আনুমানিক',chips([[1,'1K'],[3,'3K'],[5,'5K'],[10,'10K'],[15,'15K'],[21.1,'21K']],D,'be')+b+prHist(D));
+}
+function goalsCard(){
+  var c=wk(0),mk2=0,td=0,cm=T0.slice(0,7);
+  runs.forEach(function(r){if(r.d.slice(0,7)===cm)mk2+=r.k;if(r.d===T0)td+=r.k});
+  function g(cc,t,p,v,sub,id,val){return card(cc,t,'',ring(p,cc,v,sub)+'<div class="gin">টার্গেট <input type="number" id="'+id+'" min="1" value="'+val+'"></div>')}
+  return'<div class="two">'+g('var(--lime)','সাপ্তাহিক রান',c.n/Math.max(1,goals.r),c.n+'/'+goals.r,'রান শেষ','gr',goals.r)+g('var(--teal)','সাপ্তাহিক কিমি',c.k/Math.max(1,goals.k),f1(c.k),'/ '+goals.k+' কিমি','gk',goals.k)+'</div><div class="two">'+g('var(--blue)','মাসিক কিমি',mk2/Math.max(1,goals.m),f1(mk2),'/ '+goals.m+' কিমি','gm',goals.m)+g('var(--pink)','আজকের কিমি',td/Math.max(1,goals.dd),f1(td),'/ '+goals.dd+' কিমি','gd',goals.dd)+'</div>';
+}
+function dotRow(w){
+  var h='<div class="dots">';
+  for(var i=0;i<7;i++){var d=add(w.s,i),rs=inR(d,d);
+    if(!rs.length){h+='<span class="dot" style="width:7px;height:7px;background:var(--line)"></span>';continue}
+    var k=0,big=rs[0];rs.forEach(function(r){k+=r.k;if(r.k>big.k)big=r});var s=10+Math.min(k,16)*1.3;
+    h+='<span class="dot" style="width:'+s+'px;height:'+s+'px;background:'+TY[big.t||'easy'][1]+'"></span>'}
+  return h+'</div>';
+}
+function logCard(){
+  var a=wk(0),b=wk(1),dn=['সো','ম','বু','বৃ','শু','শ','র'];
+  var body='<div class="drow"><span>এই সপ্তাহ</span><b class="num">'+dl(a.m)+'</b></div>'+dotRow(a)+'<div class="dots" style="height:16px;font-size:11px;color:var(--mute)">'+dn.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div><div class="drow"><span>গত সপ্তাহ</span><b class="num">'+dl(b.m)+'</b></div>'+dotRow(b)+
+  '<div class="legend">'+Object.keys(TY).map(function(k){return'<span><i style="background:'+TY[k][1]+'"></i>'+TY[k][0]+'</span>'}).join('')+'</div>';
+  return card('var(--org)','ট্রেনিং লগ','ডটের আকার = দূরত্ব',body);
+}
+function effCard(){
+  var a=wk(0),b=wk(1),sa=0,sb=0;a.rs.forEach(function(r){sa+=sc(r)});b.rs.forEach(function(r){sb+=sc(r)});
+  var hist=[1,2,3,4].map(function(j){var s=0;wk(j).rs.forEach(function(r){s+=sc(r)});return s}).filter(function(x){return x>0}),avg=hist.length?hist.reduce(function(x,y){return x+y},0)/hist.length:0,hi=avg*1.3,lo=avg*.7;
+  var st=!avg?'':(sa>hi?'<span class="tag bad">বেশি</span>':'<span class="tag good">রেঞ্জের মধ্যে</span>');
+  function cum(w,upto){var out=[],t=0;for(var j=0;j<7;j++){var d=add(w.s,j);if(d>upto)break;inR(d,d).forEach(function(r){t+=sc(r)});out.push(t)}return out}
+  var ca=cum(a,T0),cb=cum(b,'9999'),mx=Math.max(sa,sb,hi,10)*1.1,X=function(j){return 14+j*(272/6)},Y=function(v){return 84-v/mx*76};
+  function pl(arr,col,w){return arr.length<2?'':'<polyline class="draw" pathLength="1" points="'+arr.map(function(v,j){return X(j)+','+Y(v)}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+  var ch='<svg viewBox="0 0 300 100">'+(avg?'<rect x="14" y="'+Y(hi)+'" width="272" height="'+(Y(lo)-Y(hi))+'" fill="var(--vio)" opacity=".16" rx="4"/>':'')+pl(cb,'var(--mute)',2)+pl(ca,'var(--vio)',3.5)+['সো','ম','বু','বৃ','শু','শ','র'].map(function(x,j){return'<text x="'+X(j)+'" y="98" font-size="9" text-anchor="middle" fill="var(--mute)">'+x+'</text>'}).join('')+'</svg>';
+  return card('var(--vio)','রিলেটিভ এফোর্ট','সময় × কষ্ট',
+   '<div class="re"><b class="num" data-n="'+Math.round(sa)+'">0</b>'+st+'</div><div style="font-size:13px;color:var(--mute)">গত সপ্তাহ: '+Math.round(sb)+(avg?' · স্বাভাবিক রেঞ্জ '+Math.round(lo)+'–'+Math.round(hi):'')+'</div>'+ch);
+}
+function monthCard(){
+  var cm=T0.slice(0,7),pd=new Date(T0+'T00:00:00');pd.setDate(1);pd.setMonth(pd.getMonth()-1);var pm=iso(pd).slice(0,7);
+  function sum(m){var k=0,t=0,n=0;runs.forEach(function(r){if(r.d.slice(0,7)===m){k+=r.k;t+=r.m;n++}});return{k:k,t:t,n:n}}
+  var a=sum(cm),b=sum(pm),dk=a.k-b.k;
+  return card('var(--pink)','মাসের সারাংশ','গত মাস: '+f1(b.k)+' কিমি <button class="link" data-mc="1">📤 কার্ড</button>',
+   '<div class="grid"><div><b class="num">'+f1(a.k)+' কিমি</b><span>দূরত্ব</span></div><div><b class="num">'+a.n+'</b><span>রান</span></div><div><b class="num">'+dl(a.t)+'</b><span>সময়</span></div></div><div style="margin-top:10px"><span class="tag '+(dk>=0?'good">▲ ':'bad">▼ ')+f1(Math.abs(dk))+' কিমি</span> <span style="font-size:13px;color:var(--mute)">গত মাসের তুলনায়</span></div>');
+}
+function totCard(){
+  var tk=0,tm=0,yk=0,yr=T0.slice(0,4),mo=[0,0,0,0,0,0,0,0,0,0,0,0];
+  runs.forEach(function(r){tk+=r.k;tm+=r.m;if(r.d.slice(0,4)===yr){yk+=r.k;var mi=+r.d.slice(5,7)-1;if(mi>=0&&mi<12)mo[mi]+=r.k}});
+  var mx=Math.max.apply(null,mo)||1,cm=+T0.slice(5,7)-1;
+  var s='<svg viewBox="0 0 340 110"><defs><linearGradient id="gbt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19D3B5"/><stop offset="1" stop-color="#4C8DFF"/></linearGradient></defs>'+mo.map(function(v,i){var h=v/mx*70,x=8+i*27.5;return'<rect class="bar" x="'+x+'" y="'+(85-h)+'" width="20" height="'+Math.max(h,1.5)+'" rx="4" fill="'+(i===cm?'url(#gbt)':'var(--line)')+'" style="transition-delay:'+i*50+'ms"/><text x="'+(x+10)+'" y="102" font-size="9" text-anchor="middle" fill="var(--mute)">'+(i+1)+'</text>'}).join('')+'</svg>';
+  return card('var(--blue)','সারা জীবন ও এই বছর','মাস অনুযায়ী কিমি','<div class="grid"><div><b class="num">'+f1(tk)+' কিমি</b><span>সারা জীবন</span></div><div><b class="num">'+f1(yk)+' কিমি</b><span>এই বছর</span></div><div><b class="num">'+dl(tm)+'</b><span>মোট সময়</span></div></div><div style="margin-top:10px">'+s+'</div>');
+}
+function shiftCal(n){var d=new Date(+calM.slice(0,4),+calM.slice(5)-1+n,1);calM=iso(d).slice(0,7);render()}
+function calCard(){
+  var y=+calM.slice(0,4),m=+calM.slice(5)-1,off=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),h='<div class="cal">'+['সো','ম','বু','বৃ','শু','শ','র'].map(function(x){return'<b>'+x+'</b>'}).join(''),i;
+  for(i=0;i<off;i++)h+='<i style="background:none"></i>';
+  for(i=1;i<=days;i++){var ds=calM+'-'+p2(i),rs=inR(ds,ds),k=0,big=null;rs.forEach(function(r){k+=r.k;if(!big||r.k>big.k)big=r});h+='<i'+(rs.length?' style="background:'+TY[big.t||'easy'][1]+';color:#06121A;font-weight:700"':'')+'>'+(rs.length?f1(k):i)+'</i>'}
+  return card('var(--vio)','ক্যালেন্ডার','<button class="link" data-cal="-1" aria-label="আগের মাস">◀</button>'+calM+'<button class="link" data-cal="1" aria-label="পরের মাস">▶</button>',h+'</div>');
+}
+function achCard(){
+  var tk=0,mx=0,n=runs.length,st=bestStreak();runs.forEach(function(r){tk+=r.k;if(r.k>mx)mx=r.k});
+  var A=[['🏃','প্রথম রান',n>=1],['⭐','১০টা রান',n>=10],['💯','৫০টা রান',n>=50],['🥇','প্রথম 5K',mx>=5],['🔥','প্রথম 10K',mx>=10],['🏅','হাফ ম্যারাথন',mx>=21.1],['📍','৫০ কিমি',tk>=50],['🚀','১০০ কিমি',tk>=100],['🌍','২৫০ কিমি',tk>=250],['👑','৫০০ কিমি',tk>=500],['⚡','৩ দিন স্ট্রিক',st>=3],['💥','৭ দিন স্ট্রিক',st>=7]];
+  return card('var(--gold)','স্ট্রিক ও অ্যাচিভমেন্ট',A.filter(function(a){return a[2]}).length+'/'+A.length+' <button class="link" data-sc="1">📤 কার্ড</button>','<div class="drow"><span>চলতি স্ট্রিক</span><b>'+streak()+' দিন</b></div><div class="drow"><span>সেরা স্ট্রিক</span><b>'+st+' দিন</b></div><div class="badges">'+A.map(function(a){return'<div'+(a[2]?'':' class="lk"')+'><span>'+a[0]+'</span>'+a[1]+'</div>'}).join('')+'</div>');
+}
+function barCard(){
+  var ws=[];for(var i=7;i>=0;i--)ws.push(wk(i));
+  var mx=Math.max.apply(null,ws.map(function(w){return w.k}))||1,W=340,H=170,bw=30,g=(W-8*bw)/9;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="সাপ্তাহিক দূরত্ব"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19D3B5"/><stop offset="1" stop-color="#4C8DFF"/></linearGradient></defs>';
+  ws.forEach(function(w,i){var h=w.k/mx*(H-50),x=g+i*(bw+g),y=H-24-h;
+    s+='<rect class="bar" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,2)+'" rx="5" fill="'+(i==7?'url(#gb)':'var(--line)')+'" style="transition-delay:'+i*60+'ms"/>'+(w.k?'<text x="'+(x+bw/2)+'" y="'+(y-5)+'" font-size="11" text-anchor="middle" fill="var(--ink)">'+f1(w.k)+'</text>':'')+'<text x="'+(x+bw/2)+'" y="'+(H-8)+'" font-size="10" text-anchor="middle" fill="var(--mute)">'+w.s.slice(8)+'/'+w.s.slice(5,7)+'</text>'});
+  return card('var(--teal)','সাপ্তাহিক ভলিউম','শেষ ৮ সপ্তাহ, কিমি',s+'</svg>');
+}
+function paceCard(){
+  var rs=runs.slice().sort(function(a,b){return a.d<b.d?-1:1}).slice(-20),b;
+  if(rs.length<2)b='<div class="empty">পেস ট্রেন্ড দেখতে অন্তত ২টা রান দরকার।</div>';
+  else{var ps=rs.map(function(r){return r.m/r.k}),lo=Math.min.apply(null,ps)-.2,hi=Math.max.apply(null,ps)+.2,W=340,H=160,L=36,X=function(i){return L+i*(W-L-10)/(rs.length-1)},Y=function(p){return 12+(p-lo)/(hi-lo)*(H-36)};
+    b='<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#FF7A2F"/><stop offset="1" stop-color="#19D3B5"/></linearGradient></defs>'+[lo+.2,(lo+hi)/2,hi-.2].map(function(v){return'<line x1="'+L+'" x2="'+(W-10)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="2" y="'+(Y(v)+4)+'" font-size="10" fill="var(--mute)">'+pc(1,v)+'</text>'}).join('')+'<polyline class="draw" pathLength="1" points="'+ps.map(function(p,i){return X(i)+','+Y(p)}).join(' ')+'" fill="none" stroke="url(#gl)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+ps.map(function(p,i){return'<circle cx="'+X(i)+'" cy="'+Y(p)+'" r="3.5" fill="'+TY[rs[i].t||'easy'][1]+'"/>'}).join('')+'</svg>'}
+  return card('var(--org)','পেস ট্রেন্ড','মিনিট/কিমি, নিচে মানে দ্রুত',b);
+}
+function lastSum(){if(!runs.length)return'এখনো কোনো রান নেই';var r=runs.slice().sort(function(a,b){return a.d<b.d?1:-1})[0];return'শেষ রান: '+f2(r.k)+' কিমি · '+esc(r.d)}
+function row(r){var t=TY[r.t||'easy'];return'<div class="rn" style="--tc:'+t[1]+'" data-edit="'+esc(r.id)+'"><div class="rl"><div class="rb"><span class="rk num">'+f2(r.k)+' <small>km</small></span><span class="rtm num">'+ft(r.m*60)+'</span></div><div class="rd"><span class="pill" style="background:'+t[1]+'">'+t[0]+'</span> '+esc(r.d)+' · '+pc(r.k,r.m)+'/km · কষ্ট '+(r.e||5)+'/10</div></div><div class="ra"><button class="ic" data-rc="'+esc(r.id)+'" aria-label="শেয়ার কার্ড">📤</button><button class="ic" data-id="'+esc(r.id)+'" aria-label="মুছে ফেলো">🗑</button></div></div>'}
+function rowsHtml(){var rs=runs.slice().sort(function(a,b){return a.d<b.d?1:-1}).filter(function(r){return(ftype==='all'||(r.t||'easy')===ftype)&&(!q||(r.d+' '+r.k+' '+TY[r.t||'easy'][0]).indexOf(q)>-1)}),tot=rs.length;if(!showAll)rs=rs.slice(0,15);return(rs.length?rs.map(row).join(''):'<div class="empty">কিছু পাওয়া যায়নি।</div>')+(tot>15?'<button class="link" id="more">'+(showAll?'কম দেখাও':'সব '+tot+'টা দেখাও')+'</button>':'')}
+function listCard(){
+  var head='<div class="lsum"><div><b>'+runs.length+'টা রান</b><div class="rm">'+lastSum()+'</div></div><button class="gbtn tl lbtn" data-lt="1">'+(listOpen?'রান লুকাও ▴':'📋 রান দেখো ▾')+'</button></div>',shotb='<button class="link" data-shot="1">📷 স্ক্রিনশট থেকে যোগ করো</button>';
+  if(!listOpen)return card('var(--line)','সব রান','',head+'<div style="margin-top:6px">'+shotb+'</div>');
+  var f=[['all','সব']].concat(Object.keys(TY).map(function(k){return[k,TY[k][0]]}));
+  return card('var(--line)','সব রান','ট্যাপ করলে এডিট',head+'<div style="margin-top:12px">'+chips(f,ftype,'ft')+'</div><input type="search" id="qq" placeholder="তারিখ বা কিমি দিয়ে খোঁজো" value="'+esc(q)+'" style="margin-bottom:10px"><div id="rl">'+rowsHtml()+'</div><div style="margin-top:6px">'+shotb+'<button class="link" id="clr">সব ডেটা মুছো</button></div>');
+}
+function backupCard(){return card('var(--gold)','ব্যাকআপ ও রিস্টোর','ডেটা হারানোর ভয় নেই','<div class="hint" style="margin:0 0 8px">"কোড বানাও" চেপে কোডটা কপি করে নোটে বা WhatsApp-এ নিজেকে পাঠিয়ে রাখো। নতুন ফোনে বা ডেটা মুছে গেলে সেই কোড নিচের বাক্সে পেস্ট করে "রিস্টোর করো" চাপো।</div><textarea id="bk" rows="4" placeholder="এখানে কোড আসবে বা পেস্ট করো"></textarea><div class="chips" style="margin:8px 0 0;--c:var(--gold)"><button class="chip on" id="exp">কোড বানাও</button><button class="chip" id="cpy">কপি</button><button class="chip" id="imp">রিস্টোর করো</button></div><div class="hint" id="bkm"></div>')}
+
+function render(){
+  $('app').innerHTML=hero()+predCard()+bestCard()+goalsCard()+logCard()+effCard()+monthCard()+totCard()+calCard()+achCard()+barCard()+paceCard()+listCard()+backupCard();
+  document.body.classList.remove('go');void document.body.offsetWidth;
+  setTimeout(function(){
+    document.body.classList.add('go');
+    document.querySelectorAll('.arc').forEach(function(e){e.style.strokeDashoffset=e.dataset.off});
+    document.querySelectorAll('[data-n]').forEach(function(el){var to=+el.dataset.n,dec=+el.dataset.dec||0,t0=performance.now();(function s(t){var p=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(s)})(t0)});
+  },40);
+}
+
+function readTime(){var a=Math.max(0,+$('th').value||0),b=Math.max(0,+$('tm').value||0),c=Math.max(0,+$('ts').value||0);return(a*3600+b*60+c)/60}
+function setTime(m){var t=Math.round((m||0)*60),a=Math.floor(t/3600),b=Math.floor(t%3600/60);$('th').value=(t&&a)?a:'';$('tm').value=t?b:'';$('ts').value=t?t%60:'';var e=$('terr');if(e)e.textContent=''}
+function ptime(s){var p=String(s||'').trim().split(':').map(Number);if(p.length<2||p.length>3||p.some(isNaN)||p.some(function(v){return v<0}))return 0;return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]}
+function closeSheet(){$('sheet').classList.remove('open');editId=null;$('k').value='';setTime(0)}
+function openSheet(id){var r=id!==null?runs.find(function(x){return String(x.id)===String(id)}):null;editId=r?r.id:null;$('sh').textContent=r?'রান এডিট করো':'নতুন রান যোগ করো';if(r){$('d').value=r.d;$('k').value=r.k;setTime(r.m);$('t').value=r.t||'easy';$('e').value=r.e||5;$('ev').textContent=r.e||5}else{$('d').value=T0;$('k').value='';setTime(0);$('t').value='easy';$('e').value=5;$('ev').textContent=5}$('sheet').classList.add('open')}
+function submitRun(){var o={d:$('d').value,k:parseFloat($('k').value),m:readTime(),t:$('t').value,e:+$('e').value};if(!/^\d{4}-\d{2}-\d{2}$/.test(o.d)||!(o.k>0))return;if(!(o.m>0)){$('terr').textContent='সময় দাও (মিনিট বা সেকেন্ড)।';return}$('terr').textContent='';if(editId!==null){runs=runs.map(function(r){return r.id===editId?Object.assign({},r,o):r});editId=null;save();closeSheet();render();return}o.id=Date.now()+Math.random();var old=runs.slice();runs.push(o);save();closeSheet();render();var rc=recs(o,old);if(rc.length)showRecs(rc)}
+function showRecs(rc){recCards=rc.map(mk);$('ovb').innerHTML='<h2>🏆 নতুন রেকর্ড!</h2>'+rc.map(function(c,i){return'<div class="row"><div><b>'+esc(c.title)+'</b><br><small class="num">'+esc(c.time)+'</small></div><button class="chip on" style="--c:var(--gold)" data-card="'+i+'">📤 কার্ড বানাও</button></div>'}).join('')+'<button class="link" data-cl="1">বন্ধ করো</button>';$('ov').classList.add('open')}
+function askDel(id){var r=runs.find(function(x){return String(x.id)===String(id)});if(!r)return;$('ovb').innerHTML='<h2>এই রানটা মুছে ফেলবে?</h2><div style="font-size:16px;margin-bottom:6px"><b>'+f2(r.k)+' কিমি</b> · '+esc(r.d)+'</div><div class="hint">মুছলে আর ফেরত আনা যাবে না।</div><div style="display:flex;gap:8px;margin-top:14px"><button class="save" style="flex:1;background:linear-gradient(135deg,#FF7A2F,#FF4D8D);color:#fff" data-ydel="'+esc(r.id)+'">হ্যাঁ, মুছে ফেলো</button><button class="save" style="flex:1;background:var(--bg);color:var(--ink);border:1px solid var(--line)" data-cl="1">না, থাক</button></div>';$('ov').classList.add('open')}
+function askClear(){$('ovb').innerHTML='<h2>সব ডেটা মুছে ফেলবে?</h2><div class="hint" style="font-size:14px">'+runs.length+'টা রান মুছে যাবে। আগে ব্যাকআপ কোড বানিয়ে রাখলে পরে ফেরত আনা যাবে।</div><div style="display:flex;gap:8px;margin-top:14px"><button class="save" style="flex:1;background:linear-gradient(135deg,#FF7A2F,#FF4D8D);color:#fff" data-yclr="1">হ্যাঁ, সব মুছো</button><button class="save" style="flex:1;background:var(--bg);color:var(--ink);border:1px solid var(--line)" data-cl="1">না, থাক</button></div>';$('ov').classList.add('open')}
+
+function mk(c){var r=c.r;return{title:c.title,time:c.time,delta:c.delta,top:c.top,est:c.est,behind:c.behind,rec:!!(c.top||c.D||c.title==='Longest Run'),run:{d:r.d,k:r.k,s:Math.round(r.m*60),t:r.t||'easy',e:r.e||5},d:r.d,dist:f2(r.k)+' km',pace:pc(r.k,r.m),dur:ft(r.m*60)}}
+function cardForRun(r,D){var rc=recs(r,runs.filter(function(x){return x.id!==r.id&&x.d<=r.d})),pr=rc.filter(function(x){return x.D}),c=(D&&pr.filter(function(x){return x.D===D})[0])||(pr.length?pr[pr.length-1]:rc[0]);return mk(c||{title:f1(r.k)+' km Run',time:ft(r.m*60),delta:0,r:r})}
+function cardForMedal(i){var m=bestList[i];if(!m)return null;var tops=['🏆 PERSONAL BEST','🥈 2ND BEST','🥉 3RD BEST'],o={title:KL(m.D),top:tops[i],time:ft(m.t),est:m.r.k>m.D+0.05,r:m.r,delta:0};if(i===0&&m.second!==null)o.delta=m.second-m.t;if(i>0)o.behind=m.t-m.best;return mk(o)}
+
+var DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONF=['January','February','March','April','May','June','July','August','September','October','November','December'],ENT={easy:'Easy',tempo:'Tempo',long:'Long',race:'Race',workout:'Workout',interval:'Interval'};
+var FS="'Sora','Hind Siliguri',sans-serif",FH="'Hind Siliguri','Sora',sans-serif";
+function fdur(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+'h ':'')+m+'m '+(s%60)+'s'}
+function runVals(R){return{dist:f2(R.k)+' km',pace:pc(R.k,R.s/60)+' /km',time:fdur(R.s),speed:(R.k/(R.s/3600)).toFixed(1)+' km/h',eff:R.e+'/10',type:ENT[R.t]||'Easy'}}
+function fullBg(x,bg){if(bg==='grad'){var g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#0f766e');g.addColorStop(.35,'#2563eb');g.addColorStop(.7,'#7c3aed');g.addColorStop(1,'#ea580c');x.fillStyle=g;x.fillRect(0,0,1080,1920)}else if(bg==='dark'){x.fillStyle='#0B1015';x.fillRect(0,0,1080,1920)}else{x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=26}}
+function tx(x,t,X,Y,f,al,a,col){x.font=f;x.textAlign=al||'center';x.globalAlpha=a==null?1:a;x.fillStyle=col||'#fff';x.fillText(t,X,Y);x.globalAlpha=1}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function flamePath(x,cx,cy,s){x.save();x.translate(cx-50*s,cy-60*s);x.scale(s,s);x.beginPath();x.moveTo(45,4);x.bezierCurveTo(50,20,26,34,18,62);x.bezierCurveTo(10,92,26,118,52,118);x.bezierCurveTo(78,118,92,98,88,70);x.bezierCurveTo(86,54,80,44,75,38);x.bezierCurveTo(73,46,68,50,62,50);x.bezierCurveTo(66,34,56,14,45,4);x.closePath();x.restore()}
+function flameGrad(x,cy,h){var g=x.createLinearGradient(0,cy-h/2,0,cy+h/2);g.addColorStop(0,'#FF9A6B');g.addColorStop(.5,'#FF5A00');g.addColorStop(1,'#B83A00');return g}
+function monthData(ym){var y=+ym.slice(0,4),m=+ym.slice(5)-1,k=0,s=0,n=0,per={};runs.forEach(function(r){if(r.d.slice(0,7)===ym){k+=r.k;s+=r.m*60;n++;per[r.d]=(per[r.d]||0)+1}});return{y:y,m:m,days:new Date(y,m+1,0).getDate(),off:(new Date(y,m,1).getDay()+6)%7,km:k,sec:s,n:n,per:per}}
+function drawRecordCard(c,st){
+  var cv=document.createElement('canvas');cv.width=1080;cv.height=1920;var x=cv.getContext('2d'),L=st==='min',X=L?90:540,xs=L?[90,420,750]:[210,540,870];
+  if(st==='grad'){var g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#0f766e');g.addColorStop(.35,'#2563eb');g.addColorStop(.7,'#7c3aed');g.addColorStop(1,'#ea580c');x.fillStyle=g;x.fillRect(0,0,1080,1920)}
+  if(st==='min'){x.fillStyle='#0B1015';x.fillRect(0,0,1080,1920);x.fillStyle='#FF7A2F';x.fillRect(90,470,140,12)}
+  if(st==='clear'){x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=26}
+  x.textAlign=L?'left':'center';
+  function T(t,y,f,a,col){x.font=f;x.globalAlpha=a||1;x.fillStyle=col||'#fff';x.fillText(t,X,y)}
+  T(c.top||'🏆 NEW RECORD',420,'700 60px '+FH,.9);T(c.title,580,'700 100px '+FS);
+  var fs=210,tw;x.font='700 210px '+FS;tw=x.measureText(c.time).width;
+  if(c.est&&tw+170>940){fs=Math.floor(210*940/(tw+170));x.font='700 '+fs+'px '+FS;tw=x.measureText(c.time).width}
+  T(c.time,1000,'700 '+fs+'px '+FS);
+  if(c.est){x.font='600 56px '+FH;x.globalAlpha=.85;x.textAlign='left';x.fillStyle='#fff';x.fillText('est.',L?X+tw+20:X+tw/2+20,1000);x.textAlign=L?'left':'center'}
+  if(c.delta>0)T('▼ '+ft(c.delta)+' faster',1110,'700 58px '+FH,1,'#9BE15D');
+  if(c.behind>0)T('+'+ft(c.behind)+' behind PR',1110,'700 58px '+FH,1,'#FFC83D');
+  T(c.d,1210,'500 44px '+FH,.75);
+  [['Distance',c.dist],['Pace/km',c.pace],['Time',c.dur]].forEach(function(s,i){x.globalAlpha=.75;x.font='500 38px '+FH;x.fillStyle='#fff';x.fillText(s[0],xs[i],1420);x.globalAlpha=1;x.font='700 66px '+FS;x.fillText(s[1],xs[i],1510)});
+  T('rajjjfx',1790,'700 64px '+FH,1);return cv;
+}
+function dTicket(x,c,bg){fullBg(x,bg);var R=c.run,d=new Date(R.d+'T00:00:00'),W=520,H=760,x0=280,y0=560,zz=26,zh=16,xx;
+  x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.moveTo(x0,y0);x.lineTo(x0+W,y0);x.lineTo(x0+W,y0+H);for(xx=x0+W;xx>x0+1;xx-=zz){x.lineTo(xx-zz/2,y0+H+zh);x.lineTo(xx-zz,y0+H)}x.lineTo(x0,y0);x.stroke();
+  tx(x,'rajjjfx',540,y0+110,'700 60px '+FH);tx(x,'👟',540,y0+290,'150px sans-serif');tx(x,DOW[d.getDay()],540,y0+450,'700 84px '+FS);tx(x,MON[d.getMonth()]+' '+d.getDate(),540,y0+516,'500 44px '+FH,'center',.8);
+  var v=runVals(R);tx(x,f2(R.k)+' km · '+ft(R.s),540,y0+622,'600 46px '+FS);tx(x,v.pace,540,y0+690,'500 40px '+FH,'center',.8)}
+function dSide(x,c,bg){fullBg(x,bg);var v=runVals(c.run),d=new Date(c.run.d+'T00:00:00');tx(x,'rajjjfx',90,170,'700 58px '+FH,'left');
+  function grp(gy,a,b){x.save();x.translate(830,gy);x.rotate(-Math.PI/2);x.textAlign='left';x.fillStyle='#fff';[[a,0],[b,150]].forEach(function(p){x.font='500 30px '+FH;x.globalAlpha=.75;x.fillText(p[0][0],0,p[1]);x.globalAlpha=1;x.font='700 54px '+FS;x.fillText(p[0][1],0,p[1]+58)});x.restore()}
+  grp(1640,['Distance',v.dist],['Avg Speed',v.speed]);grp(1080,['Pace',v.pace],['Effort',v.eff]);grp(560,['Time',v.time],['Date',MON[d.getMonth()]+' '+d.getDate()])}
+function dThree(x,c,bg){fullBg(x,bg);var v=runVals(c.run),xs=[200,540,880];tx(x,'rajjjfx',540,900,'700 58px '+FH);[['Distance',v.dist],['Pace',v.pace],['Time',v.time]].forEach(function(s,i){tx(x,s[0],xs[i],1000,'500 32px '+FH,'center',.75);tx(x,s[1],xs[i],1066,'700 54px '+FS)})}
+function dSix(x,c,bg){fullBg(x,bg);var v=runVals(c.run),xs=[90,420,750];tx(x,'rajjjfx',90,840,'700 58px '+FH,'left');[['Distance',v.dist],['Pace',v.pace],['Avg Speed',v.speed],['Time',v.time],['Effort',v.eff],['Type',v.type]].forEach(function(s,i){var X=xs[i%3],Y=960+Math.floor(i/3)*200;tx(x,s[0],X,Y,'500 32px '+FH,'left',.75);tx(x,s[1],X,Y+64,'700 50px '+FS,'left')})}
+function dVList(x,c,bg){fullBg(x,bg);var v=runVals(c.run);tx(x,'rajjjfx',540,360,'700 66px '+FH);[['Distance',v.dist],['Pace',v.pace],['Time',v.time],['Avg Speed',v.speed],['Effort',v.eff],['Type',v.type]].forEach(function(s,i){var Y=500+i*190;tx(x,s[0],540,Y,'500 40px '+FH,'center',.8);tx(x,s[1],540,Y+92,'700 84px '+FS)})}
+function dMonth(x,c,bg){
+  var D=monthData(curMonth),rows=Math.ceil((D.off+D.days)/7),W=940,H=350+rows*104+40,X0=70,Y0=Math.round((1920-H)/2),i,r;
+  if(bg==='dark'){x.fillStyle='#151515';rr(x,X0,Y0,W,H,70);x.fill();x.strokeStyle='#2c2c2c';x.lineWidth=3;x.stroke()}
+  else if(bg==='grad'){var g=x.createLinearGradient(X0,Y0,X0+W,Y0+H);g.addColorStop(0,'#0f766e');g.addColorStop(.4,'#2563eb');g.addColorStop(.75,'#7c3aed');g.addColorStop(1,'#ea580c');x.fillStyle=g;rr(x,X0,Y0,W,H,70);x.fill()}
+  else{x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=22}
+  tx(x,MONF[D.m]+' '+D.y,X0+50,Y0+98,'700 58px '+FS,'left');tx(x,'rajjjfx',X0+W-50,Y0+96,'700 38px '+FH,'right',.9);
+  var cols=[[X0+50,'Distance',f1(D.km)+' km'],[X0+360,'Runs',String(D.n)],[X0+560,'Time',dle(D.sec/60)]];cols.forEach(function(s){tx(x,s[1],s[0],Y0+178,'500 30px '+FH,'left',.75);tx(x,s[2],s[0],Y0+236,'700 52px '+FS,'left')});
+  var L=X0+50,gy=Y0+330;'MTWTFSS'.split('').forEach(function(l,j){tx(x,l,L+50+j*100,gy,'500 34px '+FH,'center',.8)});
+  var prev=new Date(D.y,D.m,0).getDate(),start=add(D.y+'-'+p2(D.m+1)+'-01',-D.off),si=streakWeeks();
+  for(r=0;r<rows;r++){var cy=gy+66+r*104;for(i=0;i<7;i++){var n=r*7+i-D.off+1,cx=L+50+i*100,inM=n>=1&&n<=D.days,ds=inM?D.y+'-'+p2(D.m+1)+'-'+p2(n):null,cnt=inM?(D.per[ds]||0):0,past=inM&&ds<=T0;
+    if(!inM){var o=n<1?prev+n:n-D.days;tx(x,String(o),cx,cy+12,'500 34px '+FS,'center',.28);continue}
+    if(cnt){x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,38,0,7);x.fill();x.shadowBlur=0;tx(x,'👟',cx,cy+14,'38px sans-serif');if(bg==='clear'){x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=22}
+      if(cnt>1){x.fillStyle=bg==='dark'?'#151515':'#fff';x.beginPath();x.arc(cx+30,cy-30,15,0,7);x.fill();x.fillStyle='#FF5A00';x.beginPath();x.arc(cx+30,cy-30,10,0,7);x.fill()}}
+    else if(past){x.fillStyle=bg==='clear'?'rgba(0,0,0,.35)':bg==='grad'?'rgba(0,0,0,.28)':'#262626';x.beginPath();x.arc(cx,cy,38,0,7);x.fill();tx(x,String(n),cx,cy+12,'600 34px '+FS,'center',.75)}
+    else{x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;x.beginPath();x.arc(cx,cy,37,0,7);x.stroke();tx(x,String(n),cx,cy+12,'600 34px '+FS)}}
+    var ws=add(start,r*7),has=runs.some(function(q){return q.d>=ws&&q.d<=add(ws,6)}),cur=T0>=ws&&T0<=add(ws,6),rx=X0+W-82;
+    if(cur&&si.weeks>0){x.fillStyle='#FF5A00';x.beginPath();x.arc(rx,cy,34,0,7);x.fill();tx(x,String(si.weeks),rx,cy+13,'700 38px '+FS)}
+    else if(has){x.fillStyle='#FF5A00';x.beginPath();x.arc(rx,cy,24,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(rx-10,cy);x.lineTo(rx-2,cy+9);x.lineTo(rx+12,cy-8);x.stroke()}
+    else{x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;x.beginPath();x.arc(rx,cy,24,0,7);x.stroke()}}
+}
+function dPill(x,c,bg){
+  var si=streakWeeks(),X0=130,Y0=800,W=820,H=250;
+  if(bg==='dark'){x.fillStyle='#4c4c4c';rr(x,X0,Y0,W,H,125);x.fill()}
+  else if(bg==='grad'){var g=x.createLinearGradient(X0,Y0,X0+W,Y0+H);g.addColorStop(0,'#0f766e');g.addColorStop(.5,'#2563eb');g.addColorStop(1,'#7c3aed');x.fillStyle=g;rr(x,X0,Y0,W,H,125);x.fill()}
+  else{x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=22;x.strokeStyle='#fff';x.lineWidth=5;rr(x,X0,Y0,W,H,125);x.stroke()}
+  flamePath(x,X0+150,Y0+H/2+4,1.7);x.fillStyle='#FF5A00';x.fill();
+  x.font='700 54px '+FS;x.textAlign='left';x.fillStyle='#fff';x.fillText('rajjjfx',X0+290,Y0+100);var w=x.measureText('rajjjfx ').width;x.fillStyle='#FF5A00';x.fillText('STREAK',X0+290+w,Y0+100);
+  x.font='700 130px '+FS;x.fillStyle='#fff';x.fillText(String(si.weeks),X0+290,Y0+215);var nw=x.measureText(String(si.weeks)).width;x.font='500 52px '+FH;x.fillText(si.weeks===1?'week':'weeks',X0+290+nw+18,Y0+215);
+}
+function dFlame(x,c,bg){fullBg(x,bg);var si=streakWeeks();flamePath(x,540,880,4.4);x.strokeStyle=flameGrad(x,880,520);x.lineWidth=22;x.lineJoin='round';x.stroke();tx(x,String(si.weeks),540,985,'italic 700 230px '+FS);tx(x,si.weeks===1?'WEEK':'WEEKS',540,1090,'italic 600 52px '+FS);tx(x,'rajjjfx',540,1330,'700 58px '+FH)}
+function dFlame2(x,c,bg){fullBg(x,bg);var si=streakWeeks();flamePath(x,400,930,2.5);x.strokeStyle=flameGrad(x,930,300);x.lineWidth=14;x.lineJoin='round';x.stroke();tx(x,'rajjjfx',400,1150,'700 54px '+FH);tx(x,String(si.weeks),700,985,'italic 700 250px '+FS);tx(x,si.weeks===1?'WEEK':'WEEKS',700,1150,'italic 600 56px '+FS)}
+function drawCard(c){if(curKind==='run'&&curDesign==='record')return drawRecordCard(c,curBg==='dark'?'min':curBg);var cv=document.createElement('canvas');cv.width=1080;cv.height=1920;var x=cv.getContext('2d'),f={ticket:dTicket,side:dSide,three:dThree,six:dSix,vlist:dVList,month:dMonth,pill:dPill,flame:dFlame,flame2:dFlame2}[curDesign];f(x,c,curBg);return cv}
+function openCard(c){curCard=c;curKind='run';curDesign=c.rec?'record':'ticket';paint();$('ov').classList.add('open')}
+function openMonth(){curCard={};curKind='month';curDesign='month';curMonth=T0.slice(0,7);paint();$('ov').classList.add('open')}
+function openStreak(){curCard={};curKind='streak';curDesign='pill';paint();$('ov').classList.add('open')}
+function paint(){
+  var c=curCard,k=curKind,ds=k==='run'?(c&&c.rec?[['record','Record']]:[]).concat([['ticket','Ticket'],['side','Side'],['three','3 Stats'],['six','6 Stats'],['vlist','List']]):k==='month'?[]:[['pill','Pill'],['flame','Flame'],['flame2','Flame + Count']],bgs=[['clear','স্বচ্ছ'],['grad','গ্রেডিয়েন্ট'],['dark','গাঢ়']];
+  function crow(a,key,cur){return'<div class="chips" style="flex-wrap:wrap;--c:var(--teal)">'+a.map(function(s){return'<button class="chip'+(s[0]===cur?' on':'')+'" data-'+key+'="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>'}
+  var nav=k==='month'?'<div class="lsum" style="margin:2px 0 6px"><button class="chip" data-mn="-1" aria-label="আগের মাস">◀</button><b>'+MONF[+curMonth.slice(5)-1]+' '+curMonth.slice(0,4)+'</b><button class="chip" data-mn="1" aria-label="পরের মাস">▶</button></div>':'';
+  $('ovb').innerHTML='<h2>শেয়ার কার্ড</h2>'+(ds.length>1?crow(ds,'dz',curDesign):'')+crow(bgs,'bg',curBg)+nav+'<div class="chk"><img id="cimg" alt="শেয়ার কার্ড"></div><div class="hint">ছবিতে লং প্রেস করে গ্যালারিতে সেভ করো, তারপর Instagram স্টোরিতে দাও।</div><div class="hint" id="hint"></div><button class="save" style="width:100%;margin-top:8px" data-cdl="1">⬇ ডাউনলোড</button><div class="hint" id="cmsg" style="margin-top:8px;min-height:18px"></div><button class="link" data-cl="1">বন্ধ করো</button>';
+  var go=function(){curCv=drawCard(c);var im=$('cimg');if(im)im.src=curCv.toDataURL('image/png')};
+  (document.fonts?Promise.all([document.fonts.load('700 100px Sora'),document.fonts.load("700 50px 'Hind Siliguri'")]):Promise.resolve()).then(go,go);
+}
+function cardFileName(){return'rajjjfx-'+(curDesign||'card')+'-'+T0+'.png'}
+function cardMsg(t,c){var e=$('cmsg');if(e){e.textContent=t;e.style.color=c||''}}
+function cardBlob(){var d=atob(curCv.toDataURL('image/png').split(',')[1]),u=new Uint8Array(d.length),i;for(i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return u}
+function browserSaveBlob(filename,blob){
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;a.rel='noopener';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){try{a.remove();URL.revokeObjectURL(url)}catch(x){}},1500);
+}
+async function cardDownload(){
+  if(!curCv){cardMsg('কার্ড এখনো তৈরি হয়নি, একটু অপেক্ষা করো।','var(--org)');return}
+  try{browserSaveBlob(cardFileName(),new Blob([cardBlob()],{type:'image/png'}));cardMsg('✓ ছবি ডাউনলোড শুরু হয়েছে। না হলে ছবিতে লং প্রেস করে সেভ করো।','var(--teal)')}
+  catch(e){cardMsg('সেভ করা যায়নি। ছবিতে লং প্রেস করে গ্যালারিতে সেভ করো।','var(--org)')}
+}
+
+var sampleFn=null,chat=[],ctl=null,busy=false,QUICK=['এই সপ্তাহটা কেমন গেল?','আগামী সপ্তাহের রানিং প্ল্যান দাও','আমার পেস কি ভালো হচ্ছে?','ভলিউম কি বেশি দ্রুত বাড়ছে? ইনজুরির ঝুঁকি আছে?','আমার পরের গোল কী হওয়া উচিত?'];
+try{var ch=JSON.parse(localStorage.getItem(CK));chat=Array.isArray(ch)?ch:[]}catch(e){}
+var COACH_URL='';try{COACH_URL=localStorage.getItem('coach-url')||''}catch(e){}
+function canCoach(){return !!(sampleFn||COACH_URL)}
+async function callCoach(p,onText,signal){
+  if(sampleFn)return sampleFn(p,{cache:false,signal:signal,onText:onText});
+  var res=await fetch(COACH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p}),signal:signal});
+  var j={};try{j=await res.json()}catch(x){}
+  if(!res.ok||!j.text){var er=new Error('coach');er.code=res.status===429?'rate_limited':'failed';throw er}
+  return{text:j.text};
+}
+function setupScreen(){$('ovb').innerHTML='<h2>🤖 AI কোচ</h2><div class="hint" style="font-size:14px;line-height:1.6">লাইভ AI কোচ এখানে এখনো সংযুক্ত নেই।<br>• নিচে যেকোনো AI Worker ঠিকানা (https://...) বসালে কোচ চালু হবে।<br>• AI ছাড়াই সাপ্তাহিক ও মাসিক PDF রিপোর্ট এখনই বানাতে পারবে।</div><div class="chips" style="--c:var(--org);margin-top:10px"><button class="chip" data-pdf="w">📄 সাপ্তাহিক PDF</button><button class="chip" data-pdf="m">📄 মাসিক PDF</button></div><div class="hint">PDF-এ কোচের বিশ্লেষণ যোগ হবে না, বাকি সব থাকবে।</div><input type="url" id="curl" placeholder="https://......workers.dev" style="margin-top:10px"><button class="save" style="width:100%;margin-top:10px" id="csave">সেভ করো</button><div class="hint" id="cmsg"></div><button class="link" data-cl="1">বন্ধ করো</button>';$('ov').classList.add('open')}
+var SYS="You are a friendly, practical running coach inside the personal running tracker of a runner named rajjjfx. Reply in Bengali (English only for units and terms like km, pace, PR). Keep answers short and clear, about 120 words, unless a training plan is asked: then up to about 220 words as a simple day-by-day list. Use ONLY the data below. Never invent runs, numbers or records. If the data is too little to answer, say so plainly and say what data would help. Run types: easy, tempo, long, race, workout and interval (speed sessions, left out of the estimated bests). Apply sensible safeguards: do not raise weekly distance by more than about 10 percent, include easy days. You are not a doctor: for pain, injury, dizziness or chest symptoms advise rest and seeing a doctor. Plain text only: no markdown symbols such as ** or #, no tables; simple dashes for lists are fine.";
+function saveChat(){try{localStorage.setItem(CK,JSON.stringify(chat.slice(-30)))}catch(e){}}
+function dataSummary(){
+  var ws=[],i;for(i=7;i>=0;i--){var w=wk(i);ws.push(w.s+': '+f1(w.k)+' km, '+w.n+' runs'+(w.k?', avg pace '+pc(w.k,w.m)+'/km':''))}
+  var rs=runs.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,15).map(function(r){return r.d+' '+f1(r.k)+'km in '+ft(r.m*60)+' (pace '+pc(r.k,r.m)+'/km)'+' '+(r.t||'easy')+' effort '+(r.e||5)+'/10'}).join('\n');
+  var pr=[1,3,5,10].map(function(D){var b=bestOf(runs,D);return b===null?null:D+'K est. best '+ft(b)}).filter(Boolean).join('; ');
+  return'Weekly totals (week starts Monday), oldest to newest:\n'+ws.join('\n')+'\nRecent runs (newest first):\n'+(rs||'none')+'\nEstimated bests (from average pace, not true splits): '+(pr||'none')+'\nGoals: '+goals.r+' runs/week, '+goals.k+' km/week, '+goals.m+' km/month. Current daily streak: '+streak()+'. Total runs logged: '+runs.length;
+}
+function buildPrompt(qText){var hist=chat.filter(function(x){return x.r!=='e'}).slice(-9,-1).map(function(x){return(x.r==='u'?'Runner: ':'Coach: ')+x.t}).join('\n');return SYS+'\n\nRUNNER DATA (today is '+T0+'):\n'+dataSummary()+'\n\nCONVERSATION SO FAR:\n'+(hist||'(none)')+'\n\nRunner: '+qText+'\nCoach:'}
+function errMsg(e){var c=e&&e.code;return c==='not_granted'?'অনুমতি দেওয়া হয়নি। কোচ ব্যবহার করতে পপআপে অনুমতি দিতে হবে।':c==='rate_limited'?'অনেক দ্রুত প্রশ্ন হয়ে গেছে। একটু পরে আবার চেষ্টা করো।':'এখন উত্তর আনা যায়নি। একটু পরে আবার চেষ্টা করো।'}
+function renderMsgs(){var m=$('msgs');if(!m)return;m.innerHTML='';chat.forEach(function(x){var d=document.createElement('div');d.className='m '+(x.r==='u'?'u':'a');d.textContent=x.t;m.appendChild(d)});if(!chat.length){var d=document.createElement('div');d.className='hint';d.textContent='একটা বাটন চাপো বা নিচে নিজের প্রশ্ন লেখো।';m.appendChild(d)}m.scrollTop=m.scrollHeight}
+function openCoach(){
+  if(!canCoach()){setupScreen();return}
+  $('ovb').innerHTML='<h2>🤖 AI কোচ</h2><div class="chips" style="flex-wrap:wrap;--c:var(--vio)">'+QUICK.map(function(s,i){return'<button class="chip" data-q="'+i+'">'+s+'</button>'}).join('')+'</div><div class="chips" style="--c:var(--org)"><button class="chip" data-pdf="w">📄 সাপ্তাহিক PDF</button><button class="chip" data-pdf="m">📄 মাসিক PDF</button></div><div class="msgs" id="msgs"></div><div class="crow"><input type="text" id="cin" placeholder="কোচকে প্রশ্ন করো"><button class="chip on" style="--c:var(--teal)" id="csend">পাঠাও</button><button class="chip" id="cstop" style="display:none">থামাও</button></div><div style="display:flex;justify-content:space-between;margin-top:6px"><button class="link" data-cl="1">বন্ধ করো</button><button class="link" id="cclr">চ্যাট মুছো</button></div><div class="hint">কোচ তোমার রানের ডেটা থেকে বলে। সে ডাক্তার না, ব্যথা বা ইনজুরিতে ডাক্তার দেখাও।</div>';
+  $('ov').classList.add('open');renderMsgs();
+  if(busy){$('csend').style.display='none';$('cstop').style.display=''}
+  if(!sampleFn){var rb=document.createElement('button');rb.className='link';rb.id='curlreset';rb.textContent='কোচের ঠিকানা বদলাও';$('ovb').appendChild(rb)}
+}
+function setBusy(b){busy=b;var s=$('csend'),t=$('cstop');if(s)s.style.display=b?'none':'';if(t)t.style.display=b?'':'none'}
+async function ask(qText){
+  qText=(qText||'').trim();if(!qText||!canCoach()||busy)return;
+  chat.push({r:'u',t:qText});var prompt=buildPrompt(qText);renderMsgs();
+  var live=document.createElement('div');live.className='m a';live.textContent='ভাবছি…';
+  var mm=$('msgs');if(mm){mm.appendChild(live);mm.scrollTop=mm.scrollHeight}
+  var ci=$('cin');if(ci)ci.value='';setBusy(true);ctl=new AbortController();
+  try{var r=await callCoach(prompt,function(o){if(live.isConnected){live.textContent=o.text;var x=$('msgs');if(x)x.scrollTop=x.scrollHeight}},ctl.signal);chat.push({r:'a',t:r.text})}
+  catch(e){if(e&&e.text&&((e.code==='aborted'||e.code==='cancelled')||e.name==='AbortError'))chat.push({r:'a',t:e.text});else if(!(e&&((e.code==='aborted'||e.code==='cancelled')||e.name==='AbortError')))chat.push({r:'e',t:errMsg(e)})}
+  ctl=null;saveChat();renderMsgs();setBusy(false);
+}
+
+var shots=[],shotLim=null,shFiles=[],shCtl=null,shBad=null,shRecs=[];
+function SHOTP(){return'These are screenshots from the Strava app showing running activities (an activity page, a list of activities, or a profile). Extract every distinct RUN you can read. Reply with only a JSON array of objects like [{"date":"2026-12-19","km":5.04,"seconds":1504,"sure":true}]. Rules: date is the activity date as YYYY-MM-DD; if the year is not visible, use the most recent matching date on or before today ('+T0+'). km is the distance in kilometres (convert miles by 1.609344), two decimals. seconds is the Moving Time (the main time shown, not the elapsed time) converted to total seconds. Skip rides, walks, swims and any non-run activity. Never guess digits: if a number is blurry, cut off or hidden, set sure to false, and skip the activity if you cannot read it at all. If the same run appears in two screenshots, list it once. If no runs are visible reply [].'}
+function shShow(head,body,foot){$('shov').innerHTML='<div class="shh"><b>'+head+'</b><button data-shx="1" aria-label="বন্ধ করো">✕</button></div><div class="shb">'+body+'</div>'+(foot?'<div class="shf" id="shfoot">'+foot+'</div>':'');$('shov').classList.add('open')}
+function shNo(msg){shShow('স্ক্রিনশট থেকে রান','<div class="done"><div style="font-size:44px">🔒</div><div style="font-size:17px;font-weight:700;margin:8px 0">এই সুবিধা এখানে চলছে না</div><div class="hint" style="font-size:14px">'+msg+'</div></div>','<button class="gbtn tl" data-shx="1">বন্ধ করো</button>')}
+function shPick(msg){
+  var acc=(shotLim&&shotLim.mediaTypes&&shotLim.mediaTypes.length)?shotLim.mediaTypes.join(','):'image/*';
+  var th=shFiles.map(function(f,i){return'<div class="th"><img src="'+f.u+'" alt=""><button data-shrm="'+i+'" aria-label="সরাও">✕</button></div>'}).join('');
+  shShow('স্ক্রিনশট থেকে রান','<div class="drop"><i>📷</i><div style="font-size:17px;font-weight:700;margin:6px 0">Strava-র স্ক্রিনশট বাছো</div><div class="hint" style="font-size:13px">রানের ডিটেইল বা অ্যাকটিভিটির তালিকার ছবি। একসাথে একাধিক চলে।</div><label class="gbtn tl" style="margin-top:14px;cursor:pointer">ছবি বাছো<input type="file" id="shotin" accept="'+esc(acc)+'" multiple style="display:none"></label></div>'+(msg?'<div class="hint" style="color:var(--org);margin-top:10px">'+msg+'</div>':'')+(th?'<div class="thumbs">'+th+'</div>':''),'<button class="gbtn" data-shgo="1"'+(shFiles.length?'':' disabled')+'>'+(shFiles.length?shFiles.length+'টা ছবি পড়ো':'ছবি পড়ো')+'</button>');
+}
+function rd(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){res('')};r.readAsDataURL(f)})}
+async function shAdd(list){var L=shotLim||{maxInputBytes:4000000,mediaTypes:[]},skip=0,a=Array.from(list||[]),i;for(i=0;i<a.length;i++){var f=a[i];if(f.size>L.maxInputBytes||(L.mediaTypes&&L.mediaTypes.length&&L.mediaTypes.indexOf(f.type)<0)||shFiles.length>=12){skip++;continue}shFiles.push({f:f,u:await rd(f)})}shPick(skip?skip+'টা ছবি বাদ গেছে (বড়, ধরন মেলেনি বা সংখ্যা বেশি)।':'')}
+async function openShot(){
+  $('sheet').classList.remove('open');shFiles=[];shots=[];shBad=null;
+  if(!sampleFn||!sampleFn.limits){shNo('অটো স্ক্রিনশট রিডিংয়ের জন্য আলাদা AI কানেকশন লাগে। এই অফলাইন অ্যাপে নিচের + বাটন দিয়ে হাতে রান যোগ করো।');return}
+  var caps=null;try{caps=await sampleFn.limits()}catch(e){}
+  if(!caps||!caps.images){shNo('এই ডিভাইসে ছবি পাঠানো যাচ্ছে না। নিচের + বাটন দিয়ে হাতে রান যোগ করো।');return}
+  shotLim=caps.images;shPick('');
+}
+function shView(stage,cnt){var th=shFiles.map(function(f){return'<div class="th scan"><img src="'+f.u+'" alt=""></div>'}).join('');shShow('ছবি পড়ছি','<div class="thumbs">'+th+'</div><div class="steps"><div class="stp ok"><i>✓</i>ছবি পাঠানো হয়েছে</div><div class="stp '+(stage<2?'on':'ok')+'"><i>'+(stage<2?'':'✓')+'</i>রান পড়ছি… ('+cnt+'/'+shFiles.length+')</div><div class="stp '+(stage<2?'':'on')+'"><i></i>মিলিয়ে দেখছি</div></div>','<button class="gbtn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" data-shstop="1">থামাও</button>')}
+async function shGo(){
+  if(!shFiles.length)return;shCtl=new AbortController();shBad=null;var n=Math.max(1,Math.min((shotLim&&shotLim.maxCount)||1,4)),found=[],i;
+  for(i=0;i<shFiles.length&&!shBad;i+=n){shView(1,Math.min(i+n,shFiles.length));try{var arr=await sampleFn.json(SHOTP(),{images:shFiles.slice(i,i+n).map(function(x){return x.f}),cache:false,signal:shCtl.signal});if(Array.isArray(arr))found=found.concat(arr)}catch(e){shBad=e||{}}}
+  shCtl=null;if(shBad&&shBad.code==='cancelled'){shBad=null;shPick('');return}
+  shView(2,shFiles.length);var seen={};shots=[];
+  found.forEach(function(x){if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))return;var k=+x.km,s=Math.round(+x.seconds);if(!(k>0.1&&k<250)||!(s>=60&&s<86400))return;var key=x.date+'|'+k.toFixed(2)+'|'+s;if(seen[key])return;seen[key]=1;var dup=runs.some(function(r){return r.d===x.date&&Math.abs(r.k-k)<.02&&Math.abs(r.m*60-s)<=2});shots.push({d:x.date,k:k,s:s,sure:x.sure!==false,dup:dup,on:!dup,t:'easy',open:false})});
+  shReview(false);
+}
+function shFoot(){var c=0,km=0;shots.forEach(function(r){if(r.on){c++;km+=r.k}});return'<button class="gbtn" data-shadd="1"'+(c?'':' disabled')+'>'+(c?c+'টা রান যোগ করো · মোট '+f2(km)+' km':'কিছু বাছা নেই')+'</button>'}
+function shReview(still){
+  var n=shots.length,dup=shots.filter(function(r){return r.dup}).length,wr=shots.filter(function(r){return !r.sure&&!r.dup}).length;
+  if(!n){shShow('স্ক্রিনশট থেকে রান','<div class="done"><div style="font-size:44px">🤔</div><div style="font-size:17px;font-weight:700;margin:8px 0">'+(shBad?'পড়া শেষ করা যায়নি':'কোনো রান পড়া যায়নি')+'</div><div class="hint" style="font-size:14px">'+(shBad?errMsg(shBad):'যে স্ক্রিনশটে দূরত্ব আর সময় স্পষ্ট দেখা যায়, সেটা দাও।')+'</div></div>','<button class="gbtn tl" data-shback="1">আবার চেষ্টা করো</button>');return}
+  var cards=shots.map(function(r,i){var cls='rc'+(r.dup?' dup':(!r.sure?' warn':''))+(r.on?'':' off')+(r.open?' open':'');
+    return'<div class="'+cls+'" style="'+(still?'animation:none':'animation-delay:'+i*60+'ms')+'"><div class="rt" data-shop="'+i+'"><div><div class="bg num">'+f2(r.k)+' km <small>'+ft(r.s)+'</small></div><div class="rm">'+pc(r.k,r.s/60)+'/km · '+esc(r.d)+' · '+TY[r.t][0]+'</div><div class="rm">'+(r.dup?'আগে থেকেই আছে':r.sure?'✓ পরিষ্কার পড়া গেছে':'⚠ পরিষ্কার না, মিলিয়ে নাও')+'</div></div><button class="tg'+(r.on?' on':'')+'" data-shtg="'+i+'" aria-label="যোগ করবে কিনা"></button></div><div class="ed"><input type="date" value="'+esc(r.d)+'" data-sd="'+i+'"><input type="number" step="0.01" value="'+r.k+'" data-sk="'+i+'"><input type="text" value="'+ft(r.s)+'" data-tm="'+i+'"><select data-sy="'+i+'">'+Object.keys(TY).map(function(k){return'<option value="'+k+'"'+(r.t===k?' selected':'')+'>'+TY[k][0]+'</option>'}).join('')+'</select></div></div>'}).join('');
+  shShow('রান মিলিয়ে নাও','<div class="sum"><span>'+n+'টা রান পাওয়া গেছে</span>'+(dup?'<span>'+dup+'টা আগে থেকে আছে</span>':'')+(wr?'<span style="border-color:var(--gold)">'+wr+'টা মিলিয়ে নাও</span>':'')+(shBad?'<span style="border-color:var(--org)">কিছু ছবি পড়া যায়নি</span>':'')+'</div><div class="hint" style="margin:0 0 10px">কার্ডে ট্যাপ করলে তারিখ, কিমি, সময় ও ধরন বদলানো যায়। সুইচ দিয়ে বাদ দেওয়া যায়।</div>'+cards,shFoot());
+}
+function shRe(){var qel=document.querySelector?document.querySelector('.shb'):null,y=qel?qel.scrollTop:0;shReview(true);qel=document.querySelector?document.querySelector('.shb'):null;if(qel)qel.scrollTop=y}
+function shAddRuns(){
+  var addList=[];shots.forEach(function(r){if(!r.on||!/^\d{4}-\d{2}-\d{2}$/.test(r.d)||!(r.k>0)||!(r.s>0))return;addList.push({id:Date.now()+Math.random(),d:r.d,k:r.k,m:r.s/60,t:r.t||'easy',e:5})});if(!addList.length)return;
+  addList.sort(function(a,b){return a.d<b.d?-1:1});var cur=runs.slice(),rm={};addList.forEach(function(r){recs(r,cur.filter(function(x){return x.d<=r.d})).forEach(function(c){rm[c.title]=c});cur.push(r)});
+  shRecs=Object.keys(rm).map(function(k){return mk(rm[k])});runs=runs.concat(addList);save();render();
+  var km=0,sec=0;addList.forEach(function(r){km+=r.k;sec+=r.m*60});
+  var rh=shRecs.length?'<div style="margin-top:20px;text-align:left"><div class="hint" style="font-size:14px">🏆 নতুন রেকর্ড</div>'+shRecs.map(function(c,i){return'<div class="row"><div><b>'+esc(c.title)+'</b><br><small class="num">'+esc(c.time)+' · '+esc(c.d)+'</small></div><button class="chip on" style="--c:var(--gold)" data-shcard="'+i+'">📤 কার্ড</button></div>'}).join('')+'</div>':'';
+  shots=[];shShow('Done','<div class="done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--teal)" stroke-width="8" pathLength="1" stroke-linecap="round" transform="rotate(-90 60 60)"/><path d="M36 62 L54 80 L86 42" fill="none" stroke="var(--teal)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><h1>Done ✓</h1><div style="font-size:17px">'+addList.length+'টা রান যোগ হয়েছে</div><div class="grid" style="margin-top:22px;text-align:left"><div><b class="num">'+f2(km)+' km</b><span>মোট দূরত্ব</span></div><div><b class="num">'+dl(sec/60)+'</b><span>মোট সময়</span></div><div><b class="num">'+pc(km,sec/60)+'</b><span>গড় পেস/km</span></div></div><div class="hint" style="margin-top:12px">'+esc(addList[0].d)+' থেকে '+esc(addList[addList.length-1].d)+'</div>'+rh+'</div>','<div style="display:flex;gap:8px"><button class="gbtn tl" style="flex:1" data-shx="1">রান দেখো</button><button class="gbtn" style="flex:1" data-shagain="1">আরও যোগ করো</button></div>');
+}
+
+var repKind='w',repAnchor=null,repPages=[],repAI={},repBusy=false,repCtl=null;
+var RC={ink:'#14232B',mute:'#5B6B73',line:'#DCE3E8',bg:'#F2F6F8',teal:'#12A58E',blue:'#2F5DFF',vio:'#7C4DFF',org:'#F5651A',pink:'#E0457B',gold:'#E8A317',red:'#E2572B'};
+var TCOL={easy:'#12A58E',tempo:'#F5651A',long:'#7C4DFF',race:'#E0457B',workout:'#2F5DFF',interval:'#E8A317'},RF="'Hind Siliguri',sans-serif",RS="'Sora','Hind Siliguri',sans-serif",DAYB=['সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি','রবি'];
+function dfmt(s){return MON[+s.slice(5,7)-1]+' '+(+s.slice(8))}
+function ptx(p){return p>0?ft(p*60)+'/km':'–'}
+function cmp(a,b,mode){if(!(b>0))return null;var d=a-b,q=d/b*100;if(Math.abs(q)<0.5)return{t:'● অপরিবর্তিত',c:RC.mute};var up=d>0,good=mode==='low'?!up:up;return{t:(up?'▲ ':'▼ ')+Math.abs(Math.round(q))+'%',c:mode==='neu'?RC.mute:(good?RC.teal:RC.red)}}
+function rtx(x,t,X,Y,f,col,al){x.font=f;x.fillStyle=col||RC.ink;x.textAlign=al||'left';x.fillText(t,X,Y)}
+function rect(x,X,Y,W,H,R,fill,stroke){rr(x,X,Y,W,H,R);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke()}}
+function wrapT(x,t,font,maxW){x.font=font;var out=[];String(t).split('\n').forEach(function(p){if(!p.trim()){out.push('');return}var line='';p.split(' ').forEach(function(w){var tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt});out.push(line)});return out}
+function pgNew(){var cv=document.createElement('canvas');cv.width=1240;cv.height=1754;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);return{cv:cv,x:x}}
+function pgHead(x,title,sub,first){var g=x.createLinearGradient(0,0,1240,0);g.addColorStop(0,'#0f766e');g.addColorStop(.5,'#2563eb');g.addColorStop(1,'#7c3aed');x.fillStyle=g;
+  if(first){x.fillRect(0,0,1240,220);rtx(x,title,70,112,'700 62px '+RF,'#fff');rtx(x,sub,70,168,'500 32px '+RF,'rgba(255,255,255,.9)');rtx(x,'rajjjfx',1170,112,'700 44px '+RS,'#fff','right')}
+  else{x.fillRect(0,0,1240,84);rtx(x,title,70,56,'700 32px '+RF,'#fff');rtx(x,'rajjjfx',1170,56,'700 30px '+RS,'#fff','right')}}
+function pgFoot(x,n,t){rtx(x,'rajjjfx · রানিং ট্র্যাকার',70,1714,'400 24px '+RF,RC.mute);rtx(x,n+' / '+t,1170,1714,'400 24px '+RS,RC.mute,'right')}
+function mkS(title){var S={pages:[],P:null,x:null,y:0,title:title};S.np=function(first,t,s){var P=pgNew();S.pages.push(P);S.P=P;S.x=P.x;pgHead(P.x,first?t:S.title,first?s:'',!!first);S.y=first?0:150};return S}
+function statCard(x,X,Y,W,H,label,val,d){rect(x,X,Y,W,H,22,RC.bg);rtx(x,label,X+26,Y+46,'500 26px '+RF,RC.mute);rtx(x,val,X+26,Y+108,'700 50px '+RS);if(d)rtx(x,d.t,X+26,Y+H-24,'600 26px '+RF,d.c)}
+function pbar(x,X,Y,W,label,val,goal,col){var p=goal>0?Math.min(1,parseFloat(val)/goal):0,done=goal>0&&parseFloat(val)>=goal;rtx(x,label,X,Y,'500 28px '+RF);rtx(x,(done?'✓ ':'')+val+' / '+goal,X+W,Y,'600 28px '+RS,done?RC.teal:RC.ink,'right');rect(x,X,Y+18,W,22,11,RC.line);if(p>0)rect(x,X,Y+18,Math.max(22,W*p),22,11,col)}
+function barsChart(x,X,Y,W,H,vals,labels,cols,fv){var mx=Math.max.apply(null,vals.concat([1])),n=vals.length,gap=W/n,bw=Math.min(90,gap*.6),i;x.strokeStyle=RC.line;x.lineWidth=2;x.beginPath();x.moveTo(X,Y+H);x.lineTo(X+W,Y+H);x.stroke();
+  for(i=0;i<n;i++){var h=vals[i]/mx*(H-50),cx=X+gap*(i+.5);if(vals[i]>0){rect(x,cx-bw/2,Y+H-h,bw,h,10,cols[i]||RC.teal);rtx(x,fv(vals[i]),cx,Y+H-h-12,'600 24px '+RS,RC.ink,'center')}else rect(x,cx-bw/2,Y+H-6,bw,6,3,RC.line);rtx(x,labels[i],cx,Y+H+36,'500 24px '+RF,RC.mute,'center')}}
+function lineChart(x,X,Y,W,H,vals,labels,col){var v=vals.filter(function(a){return a>0});if(!v.length){rtx(x,'পেস দেখানোর মতো রান নেই',X+W/2,Y+H/2,'500 26px '+RF,RC.mute,'center');return}
+  var lo=Math.min.apply(null,v)-.3,hi=Math.max.apply(null,v)+.3,n=vals.length,gap=W/n,pts=[],i;x.strokeStyle=RC.line;x.lineWidth=2;x.beginPath();x.moveTo(X,Y+H);x.lineTo(X+W,Y+H);x.stroke();
+  for(i=0;i<n;i++){var cx=X+gap*(i+.5);rtx(x,labels[i],cx,Y+H+36,'500 24px '+RF,RC.mute,'center');if(vals[i]>0)pts.push([cx,Y+36+(vals[i]-lo)/(hi-lo)*(H-80),vals[i]])}
+  x.strokeStyle=col;x.lineWidth=5;x.lineJoin='round';x.beginPath();pts.forEach(function(p,j){if(j)x.lineTo(p[0],p[1]);else x.moveTo(p[0],p[1])});x.stroke();
+  pts.forEach(function(p){x.beginPath();x.arc(p[0],p[1],9,0,6.2832);x.fillStyle=col;x.fill();rtx(x,ft(p[2]*60),p[0],p[1]-18,'600 22px '+RS,RC.ink,'center')})}
+function tableDraw(x,X,Y,W,heads,fr,rows,rh){var cx=[],acc=X;fr.forEach(function(f){cx.push(acc);acc+=W*f});rect(x,X,Y,W,rh,14,RC.bg);heads.forEach(function(h,i){rtx(x,h,cx[i]+16,Y+rh*.66,'700 26px '+RF,RC.mute)});
+  rows.forEach(function(r,ri){var y=Y+rh*(ri+1);r.forEach(function(c,i){var t=typeof c==='object'?c.t:c,col=typeof c==='object'?c.c:RC.ink;rtx(x,t,cx[i]+16,y+rh*.66,(i===0?'600':'500')+' 26px '+RF,col)});x.strokeStyle=RC.line;x.lineWidth=1;x.beginPath();x.moveTo(X,y+rh);x.lineTo(X+W,y+rh);x.stroke()});return Y+rh*(rows.length+1)}
+function bLines(x,items,W,empty){var out=[];items.forEach(function(t){wrapT(x,t,'400 27px '+RF,W-90).forEach(function(l,j){out.push([j?'':'•',l])})});if(!out.length)out.push(['',empty]);return out}
+function bCard(x,X,Y,W,H,title,col,tint,lines){rect(x,X,Y,W,H,24,tint);rect(x,X,Y,10,H,5,col);rtx(x,title,X+34,Y+58,'700 32px '+RF,col);var y=Y+112;lines.forEach(function(L){if(L[0])rtx(x,L[0],X+34,y,'700 27px '+RF,col);rtx(x,L[1],X+60,y,'400 27px '+RF);y+=40})}
+function flowText(S,text,X,W){var lines=wrapT(S.x,text,'400 29px '+RF,W),i;for(i=0;i<lines.length;i++){var L=lines[i];if(S.y>1640)S.np();var x=S.x,head=L&&L.length<34&&/[:：]$/.test(L);if(head){S.y+=16;rtx(x,L,X,S.y,'700 31px '+RF,RC.teal);S.y+=50}else if(!L){S.y+=22}else{rtx(x,L,X,S.y,'400 29px '+RF);S.y+=46}}}
+function weekAt(s){var rs=inR(s,add(s,6)),k=0,m=0,e2=0,lg=0,by=[0,0,0,0,0,0,0],ty=[[],[],[],[],[],[],[]];rs.forEach(function(r){k+=r.k;m+=r.m;e2+=(r.e||5);if(r.k>lg)lg=r.k;var i=Math.round((new Date(r.d+'T00:00:00')-new Date(s+'T00:00:00'))/864e5);if(i>=0&&i<7){by[i]+=r.k;ty[i].push(r.t||'easy')}});return{s:s,e:add(s,6),rs:rs,k:k,m:m,n:rs.length,eff:rs.length?e2/rs.length:0,lg:lg,pace:k?m/k:0,byDay:by,types:ty}}
+function recList(rs){var out=[];rs.slice().sort(function(a,b){return a.d<b.d?-1:1}).forEach(function(r){recs(r,runs.filter(function(x){return x.id!==r.id&&x.d<=r.d})).forEach(function(q){var tt=q.title==='Longest Run'?'সবচেয়ে লম্বা রান':q.title;if(out.indexOf(tt)<0)out.push(tt)})});return out}
+function weekFacts(s){
+  var c=weekAt(s),p=weekAt(add(s,-7)),good=[],bad=[];
+  if(!c.n){bad.push('এই সপ্তাহে কোনো রান নেই।');return{c:c,p:p,good:good,bad:bad}}
+  if(p.n){var dk=c.k-p.k,dp=(p.pace-c.pace)*60;
+    if(dk>0.05)good.push('মোট দূরত্ব '+f1(dk)+' কিমি বেড়েছে ('+f1(p.k)+' থেকে '+f1(c.k)+')।');else if(dk<-0.05)bad.push('মোট দূরত্ব '+f1(-dk)+' কিমি কমেছে ('+f1(p.k)+' থেকে '+f1(c.k)+')।');
+    if(dp>=3)good.push('গড় পেস প্রতি কিমিতে '+Math.round(dp)+' সেকেন্ড দ্রুত হয়েছে।');else if(dp<=-3)bad.push('গড় পেস প্রতি কিমিতে '+Math.round(-dp)+' সেকেন্ড ধীর হয়েছে।');
+    if(c.n>p.n)good.push('রান সংখ্যা '+p.n+' থেকে বেড়ে '+c.n+' হয়েছে।');else if(c.n<p.n)bad.push('রান সংখ্যা '+p.n+' থেকে কমে '+c.n+' হয়েছে।');
+    if(c.lg>p.lg+0.05)good.push('সবচেয়ে লম্বা রান '+f2(c.lg)+' কিমি (আগের সপ্তাহে '+f2(p.lg)+')।');
+    if(p.k>0&&c.k>p.k*1.1)bad.push('দূরত্ব গত সপ্তাহের চেয়ে '+Math.round((c.k/p.k-1)*100)+'% বেশি বেড়েছে, এতে ইনজুরির ঝুঁকি বাড়ে।')}
+  if(c.n>=goals.r)good.push('রানের টার্গেট ('+goals.r+'টা) পূরণ হয়েছে।');else bad.push('রানের টার্গেট '+goals.r+'টা, হয়েছে '+c.n+'টা।');
+  if(c.k>=goals.k)good.push('কিমির টার্গেট ('+goals.k+') পূরণ হয়েছে।');else bad.push('কিমির টার্গেট '+goals.k+', হয়েছে '+f1(c.k)+'।');
+  var hard=c.rs.filter(function(r){return(r.e||5)>=8}).length;if(hard>=2)bad.push(hard+'টা কঠিন রান (কষ্ট ৮ বা তার বেশি)। হালকা রানের সাথে ভারসাম্য রাখো।');
+  var gap=0,cur=0;c.byDay.forEach(function(v){if(v>0)cur=0;else{cur++;if(cur>gap)gap=cur}});if(gap>=3)bad.push('টানা '+gap+' দিন রান হয়নি।');
+  var rl=recList(c.rs).slice(0,4);if(rl.length)good.push('নতুন রেকর্ড: '+rl.join(', ')+'।');
+  return{c:c,p:p,good:good,bad:bad};
+}
+function prevYM(ym){return iso(new Date(+ym.slice(0,4),+ym.slice(5)-2,1)).slice(0,7)}
+function monthAt(ym){
+  var md=monthData(ym),last=ym+'-'+p2(md.days),rs=inR(ym+'-01',last),k=0,m=0,e2=0,lg=0,bt={},ad={},ws=[],s=mon(ym+'-01');
+  rs.forEach(function(r){k+=r.k;m+=r.m;e2+=(r.e||5);if(r.k>lg)lg=r.k;var t=r.t||'easy';bt[t]=bt[t]||{n:0,k:0};bt[t].n++;bt[t].k+=r.k;ad[r.d]=1});
+  while(s<=last){var a=s<ym+'-01'?ym+'-01':s,b=add(s,6)>last?last:add(s,6),wr=inR(a,b),wk2=0,wm=0;wr.forEach(function(r){wk2+=r.k;wm+=r.m});ws.push({a:a,b:b,k:wk2,m:wm,n:wr.length,pace:wk2?wm/wk2:0,full:(a===s&&b===add(s,6))});s=add(s,7)}
+  return{ym:ym,md:md,rs:rs,k:k,m:m,n:rs.length,eff:rs.length?e2/rs.length:0,lg:lg,pace:k?m/k:0,bt:bt,act:Object.keys(ad).length,ws:ws};
+}
+function monthFacts(ym){
+  var c=monthAt(ym),p=monthAt(prevYM(ym)),good=[],bad=[],cur=ym===T0.slice(0,7);
+  if(!c.n){bad.push('এই মাসে কোনো রান নেই।');return{c:c,p:p,good:good,bad:bad}}
+  if(p.n){var dk=c.k-p.k,dp=(p.pace-c.pace)*60;
+    if(dk>0.05)good.push('মোট দূরত্ব '+f1(dk)+' কিমি বেড়েছে ('+f1(p.k)+' থেকে '+f1(c.k)+')।');else if(dk<-0.05)bad.push('মোট দূরত্ব '+f1(-dk)+' কিমি কমেছে'+(cur?' (মাস এখনো চলছে)':'')+' ('+f1(p.k)+' থেকে '+f1(c.k)+')।');
+    if(dp>=3)good.push('গড় পেস প্রতি কিমিতে '+Math.round(dp)+' সেকেন্ড দ্রুত হয়েছে।');else if(dp<=-3)bad.push('গড় পেস প্রতি কিমিতে '+Math.round(-dp)+' সেকেন্ড ধীর হয়েছে।');
+    if(c.act>p.act)good.push('দৌড়ানোর দিন '+p.act+' থেকে বেড়ে '+c.act+' হয়েছে।');else if(c.act<p.act&&!cur)bad.push('দৌড়ানোর দিন '+p.act+' থেকে কমে '+c.act+' হয়েছে।');
+    if(c.lg>p.lg+0.05)good.push('সবচেয়ে লম্বা রান '+f2(c.lg)+' কিমি (আগের মাসে '+f2(p.lg)+')।')}
+  if(c.k>=goals.m)good.push('মাসিক টার্গেট ('+goals.m+' কিমি) পূরণ হয়েছে।');else if(!cur)bad.push('মাসিক টার্গেট '+goals.m+' কিমি, হয়েছে '+f1(c.k)+'।');
+  var empty=c.ws.filter(function(w){return w.full&&w.b<T0&&w.n===0}).length;if(empty)bad.push(empty+'টা সপ্তাহে কোনো রান হয়নি।');
+  var sp=0,i;for(i=1;i<c.ws.length&&sp<2;i++){var w=c.ws[i],pw=c.ws[i-1];if(w.full&&pw.full&&pw.k>0&&w.k>pw.k*1.1){bad.push(dfmt(w.a)+'-এর সপ্তাহে দূরত্ব আগের সপ্তাহের চেয়ে '+Math.round((w.k/pw.k-1)*100)+'% বেড়েছে, হঠাৎ লাফ।');sp++}}
+  var bw=c.ws.slice().sort(function(a,b){return b.k-a.k})[0];if(bw&&bw.k>0)good.push('সেরা সপ্তাহ '+dfmt(bw.a)+'–'+(+bw.b.slice(8))+' ('+f1(bw.k)+' কিমি)।');
+  var rl=recList(c.rs).slice(0,4);if(rl.length)good.push('নতুন রেকর্ড: '+rl.join(', ')+'।');
+  return{c:c,p:p,good:good,bad:bad};
+}
+function repPrompt(kind,anchor){
+  var F=kind==='w'?weekFacts(anchor):monthFacts(anchor),c=F.c,p=F.p,w=kind==='w',t='';
+  function line(a){return f2(a.k)+' km, '+a.n+' runs, total time '+ft(a.m*60)+', avg pace '+ptx(a.pace)+', avg effort '+(a.n?f1(a.eff):'-')+'/10, longest '+f2(a.lg)+' km'}
+  t+='You are a friendly, practical running coach writing the analysis section of a PDF report for the runner rajjjfx. Write in Bengali. Plain text only: no markdown symbols (no ** or #), no tables. Use exactly these four headings, each on its own line and ending with a colon: "সারাংশ:", "যা ভালো হয়েছে:", "যেখানে ঘাটতি:", "'+(w?'পরের সপ্তাহের পরামর্শ:':'পরের মাসের পরামর্শ:')+'". Under each give 2 to 4 short sentences or lines starting with a dash. Use ONLY the facts below; never invent runs, numbers or records. Do not repeat every number, explain what they mean. Keep it under 200 words. You are not a doctor: for pain or injury advise rest and seeing a doctor. Avoid raising volume by more than about 10 percent.\n\n';
+  t+='Period: '+(w?dfmt(c.s)+' to '+dfmt(c.e):anchor)+'\nThis '+(w?'week':'month')+': '+line(c)+'\nPrevious '+(w?'week':'month')+': '+line(p)+'\nGoals: '+goals.r+' runs/week, '+goals.k+' km/week, '+goals.m+' km/month\nRuns:\n'+(c.rs.slice().sort(function(a,b){return a.d<b.d?-1:1}).map(function(r){return r.d+' '+f2(r.k)+'km in '+ft(r.m*60)+' (pace '+pc(r.k,r.m)+'/km) '+(r.t||'easy')+' effort '+(r.e||5)+'/10'}).join('\n')||'none')+'\nComputed good points: '+(F.good.join(' | ')||'none')+'\nComputed gaps: '+(F.bad.join(' | ')||'none');
+  return t;
+}
+function finishPages(S){S.pages.forEach(function(P,i){pgFoot(P.x,i+1,S.pages.length)});return S.pages}
+function lastPage(S,F,ai){
+  S.np(false);var x=S.x,inner=520,gl=bLines(x,F.good,inner,'এখনো উল্লেখ করার মতো কিছু নেই।'),bl=bLines(x,F.bad,inner,'কোনো বড় ঘাটতি দেখা যায়নি।'),H=Math.max(gl.length,bl.length)*40+150;
+  bCard(x,70,150,520,H,'কী বাড়ল / ভালো হয়েছে',RC.teal,'#E8F7F3',gl);bCard(x,650,150,520,H,'ঘাটতি / উন্নতির জায়গা',RC.red,'#FDEEE9',bl);
+  S.y=150+H+70;if(S.y>1560)S.np(false);
+  rtx(S.x,'কোচের বিশ্লেষণ',70,S.y,'700 38px '+RF);S.y+=56;
+  if(ai)flowText(S,ai,70,1100);else rtx(S.x,'এই রিপোর্টটি AI বিশ্লেষণ ছাড়াই তোমার আসল রানের ডেটা দিয়ে তৈরি করা হয়েছে।',70,S.y,'400 28px '+RF,RC.mute);
+}
+function buildWeek(ai){
+  var s=repAnchor,F=weekFacts(s),c=F.c,p=F.p,S=mkS('সাপ্তাহিক রানিং রিপোর্ট'),x,i;
+  S.np(true,'সাপ্তাহিক রানিং রিপোর্ট',dfmt(s)+' – '+dfmt(c.e)+', '+c.e.slice(0,4));x=S.x;
+  [['মোট দূরত্ব',f2(c.k)+' কিমি',cmp(c.k,p.k,'high')],['রান সংখ্যা',String(c.n),cmp(c.n,p.n,'high')],['মোট সময়',dl(c.m),cmp(c.m,p.m,'high')],['গড় পেস',ptx(c.pace),cmp(c.pace,p.pace,'low')],['গড় কষ্ট',c.n?f1(c.eff)+'/10':'–',cmp(c.eff,p.eff,'neu')],['সবচেয়ে লম্বা রান',c.n?f2(c.lg)+' কিমি':'–',cmp(c.lg,p.lg,'high')]].forEach(function(a,j){statCard(x,70+(j%3)*377,270+Math.floor(j/3)*200,346,170,a[0],a[1],a[2])});
+  rtx(x,'গোল',70,740,'700 36px '+RF);pbar(x,70,800,1100,'সাপ্তাহিক রান',String(c.n),goals.r,RC.teal);pbar(x,70,890,1100,'সাপ্তাহিক কিমি',f1(c.k),goals.k,RC.blue);
+  rtx(x,'দিন ধরে দিন (কিমি)',70,1040,'700 36px '+RF);barsChart(x,70,1090,1100,360,c.byDay,DAYB,c.types.map(function(t){return t.length?TCOL[t[0]]:RC.teal}),f1);
+  var used=[];c.rs.forEach(function(r){var t=r.t||'easy';if(used.indexOf(t)<0)used.push(t)});var lx=70;used.forEach(function(t){x.beginPath();x.arc(lx+12,1548,11,0,6.2832);x.fillStyle=TCOL[t];x.fill();rtx(x,TY[t][0],lx+32,1558,'500 26px '+RF,RC.mute);lx+=180});
+  S.np(false);x=S.x;rtx(x,'এই সপ্তাহের রান',70,150,'700 36px '+RF);
+  var rows=c.rs.slice().sort(function(a,b){return a.d<b.d?-1:1}).slice(0,9).map(function(r){var t=r.t||'easy';return[dfmt(r.d),{t:TY[t][0],c:TCOL[t]},f2(r.k)+' কিমি',ft(r.m*60),pc(r.k,r.m)+'/km',(r.e||5)+'/10']}),y;
+  if(rows.length){y=tableDraw(x,70,180,1100,['তারিখ','ধরন','দূরত্ব','সময়','পেস','কষ্ট'],[.17,.2,.2,.15,.17,.11],rows,62);if(c.n>9)rtx(x,'আরও '+(c.n-9)+'টা রান এখানে দেখানো হয়নি।',70,y+36,'400 24px '+RF,RC.mute)}else{rtx(x,'এই সপ্তাহে কোনো রান নেই।',70,200,'500 28px '+RF,RC.mute);y=200}
+  var ks=[],ps=[],lb=[];for(i=7;i>=0;i--){var w=weekAt(add(s,-7*i));ks.push(w.k);ps.push(w.pace);lb.push(dfmt(w.s).replace(' ','/'))}
+  y+=90;rtx(x,'শেষ ৮ সপ্তাহের দূরত্ব (কিমি)',70,y,'700 34px '+RF);barsChart(x,70,y+30,1100,290,ks,lb,ks.map(function(_,j){return j===7?RC.teal:'#B9C7CF'}),f1);
+  y+=30+290+90;rtx(x,'শেষ ৮ সপ্তাহের গড় পেস (উপরে মানে দ্রুত)',70,y,'700 34px '+RF);lineChart(x,70,y+30,1100,250,ps,lb,RC.org);
+  lastPage(S,F,ai);return finishPages(S);
+}
+function buildMonth(ai){
+  var ym=repAnchor,F=monthFacts(ym),c=F.c,p=F.p,md=c.md,S=mkS('মাসিক রানিং রিপোর্ট'),x,i;
+  S.np(true,'মাসিক রানিং রিপোর্ট',MONF[md.m]+' '+md.y);x=S.x;
+  [['মোট দূরত্ব',f2(c.k)+' কিমি',cmp(c.k,p.k,'high')],['রান সংখ্যা',String(c.n),cmp(c.n,p.n,'high')],['মোট সময়',dl(c.m),cmp(c.m,p.m,'high')],['গড় পেস',ptx(c.pace),cmp(c.pace,p.pace,'low')],['গড় কষ্ট',c.n?f1(c.eff)+'/10':'–',cmp(c.eff,p.eff,'neu')],['দৌড়ানোর দিন',String(c.act),cmp(c.act,p.act,'high')]].forEach(function(a,j){statCard(x,70+(j%3)*377,270+Math.floor(j/3)*200,346,170,a[0],a[1],a[2])});
+  rtx(x,'মাসিক গোল',70,740,'700 36px '+RF);pbar(x,70,800,1100,'মাসিক কিমি',f1(c.k),goals.m,RC.blue);
+  rtx(x,'দৌড়ানোর ক্যালেন্ডার',70,935,'700 36px '+RF);
+  var rows=Math.ceil((md.off+md.days)/7),by={};c.rs.forEach(function(r){(by[r.d]=by[r.d]||[]).push(r)});
+  ['সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি','রবি'].forEach(function(d,j){rtx(x,d,95+75+j*150,985,'500 24px '+RF,RC.mute,'center')});
+  for(i=0;i<rows*7;i++){var day=i-md.off+1;if(day<1||day>md.days)continue;var cx=95+75+(i%7)*150,cy=1050+Math.floor(i/7)*104,ds=ym+'-'+p2(day),rr2=by[ds];x.beginPath();x.arc(cx,cy,34,0,6.2832);
+    if(rr2){var big=rr2.slice().sort(function(a,b){return b.k-a.k})[0],tk=0;rr2.forEach(function(r){tk+=r.k});x.fillStyle=TCOL[big.t||'easy'];x.fill();rtx(x,String(day),cx,cy+10,'700 28px '+RS,'#fff','center');rtx(x,f1(tk),cx,cy+60,'500 20px '+RS,RC.mute,'center')}
+    else{x.strokeStyle=RC.line;x.lineWidth=3;x.stroke();rtx(x,String(day),cx,cy+10,'500 28px '+RS,'#9AA9B2','center')}}
+  S.np(false);x=S.x;rtx(x,'সপ্তাহ ধরে সপ্তাহ',70,150,'700 36px '+RF);
+  var wrow=c.ws.map(function(w,j){var pw=j?c.ws[j-1]:null,ch=pw&&w.full&&pw.full?cmp(w.k,pw.k,'high'):null;return[dfmt(w.a)+' – '+(+w.b.slice(8)),f2(w.k)+' কিমি',String(w.n),dl(w.m),ptx(w.pace),ch?{t:ch.t,c:ch.c}:'–']});
+  var y=tableDraw(x,70,180,1100,['সপ্তাহ','দূরত্ব','রান','সময়','পেস','আগের সপ্তাহ থেকে'],[.22,.17,.09,.14,.17,.21],wrow,62);
+  y+=90;rtx(x,'সপ্তাহ অনুযায়ী দূরত্ব (কিমি)',70,y,'700 34px '+RF);barsChart(x,70,y+30,1100,290,c.ws.map(function(w){return w.k}),c.ws.map(function(w){return dfmt(w.a).replace(' ','/')}),c.ws.map(function(){return RC.teal}),f1);
+  y+=30+290+100;rtx(x,'রানের ধরন অনুযায়ী ভাগ',70,y,'700 34px '+RF);y+=30;var tm=1;Object.keys(c.bt).forEach(function(t){if(c.bt[t].k>tm)tm=c.bt[t].k});
+  var any=false;Object.keys(TY).forEach(function(t){var b=c.bt[t];if(!b)return;any=true;rtx(x,TY[t][0],70,y+34,'500 27px '+RF);rect(x,250,y+10,500,30,15,RC.line);rect(x,250,y+10,Math.max(30,500*b.k/tm),30,15,TCOL[t]);rtx(x,b.n+' রান · '+f1(b.k)+' কিমি',780,y+34,'500 26px '+RF,RC.mute);y+=60});
+  if(!any)rtx(x,'এই মাসে কোনো রান নেই।',70,y+30,'500 28px '+RF,RC.mute);
+  lastPage(S,F,ai);return finishPages(S);
+}
+function pdfBytes(cvs){
+  var enc=new TextEncoder(),chunks=[],pos=0,offs=[],N=cvs.length,i;
+  function w(u){chunks.push(u);pos+=u.length}function ws(s){w(enc.encode(s))}function obj(n,fn){offs[n]=pos;ws(n+' 0 obj\n');fn();ws('\nendobj\n')}
+  ws('%PDF-1.4\n');w(new Uint8Array([37,226,227,207,211,10]));
+  obj(1,function(){ws('<< /Type /Catalog /Pages 2 0 R >>')});
+  var kids=[];for(i=0;i<N;i++)kids.push((3+i*3)+' 0 R');
+  obj(2,function(){ws('<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+N+' >>')});
+  cvs.forEach(function(c,k){var b=3+k*3,d=atob(c.toDataURL('image/jpeg',0.9).split(',')[1]),u=new Uint8Array(d.length),j;for(j=0;j<d.length;j++)u[j]=d.charCodeAt(j);
+    obj(b,function(){ws('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(b+2)+' 0 R >> >> /Contents '+(b+1)+' 0 R >>')});
+    var cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';obj(b+1,function(){ws('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream')});
+    obj(b+2,function(){ws('<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+u.length+' >>\nstream\n');w(u);ws('\nendstream')})});
+  var xo=pos,total=3+N*3,n;ws('xref\n0 '+total+'\n0000000000 65535 f \n');for(n=1;n<total;n++)ws(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  ws('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF\n');
+  var out=new Uint8Array(pos),o=0;chunks.forEach(function(c){out.set(c,o);o+=c.length});return out;
+}
+function fontsReady(){return document.fonts?Promise.all(['400 30px "Hind Siliguri"','500 30px "Hind Siliguri"','700 30px "Hind Siliguri"','700 30px Sora','600 30px Sora'].map(function(f){return document.fonts.load(f)})).catch(function(){}):Promise.resolve()}
+function repView(stage){shShow(repKind==='w'?'সাপ্তাহিক রিপোর্ট':'মাসিক রিপোর্ট','<div class="steps" style="margin-top:20px"><div class="stp ok"><i>✓</i>ডেটা হিসাব করা হয়েছে</div><div class="stp '+(stage===2?'on':stage>2?'ok':'')+'"><i>'+(stage>2?'✓':'')+'</i>'+(canCoach()?'কোচ বিশ্লেষণ লিখছে…':'AI বিশ্লেষণ বাদ (সংযুক্ত নয়)')+'</div><div class="stp '+(stage===3?'on':'')+'"><i></i>পাতা সাজানো হচ্ছে</div></div>',stage===2?'<button class="gbtn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" data-repstop="1">বিশ্লেষণ ছাড়াই বানাও</button>':'')}
+function repPreview(err,hasAI){var imgs=repPages.map(function(P,i){return'<img src="'+P.cv.toDataURL('image/jpeg',.85)+'" alt="পাতা '+(i+1)+'" style="width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:12px;display:block">'}).join(''),lab=repKind==='w'?dfmt(repAnchor)+' – '+dfmt(add(repAnchor,6)):MONF[+repAnchor.slice(5)-1]+' '+repAnchor.slice(0,4);
+  shShow(repKind==='w'?'সাপ্তাহিক রিপোর্ট':'মাসিক রিপোর্ট','<div class="lsum" style="margin-bottom:10px"><button class="chip" data-repnav="-1" aria-label="আগের সময়">◀</button><b>'+lab+'</b><button class="chip" data-repnav="1" aria-label="পরের সময়">▶</button></div>'+(hasAI?'':'<div class="hint" style="margin-bottom:10px;color:var(--gold)">'+(err?esc(err):'কোচের বিশ্লেষণ ছাড়া রিপোর্ট বানানো হয়েছে।')+'</div>')+'<div class="hint" id="repmsg" style="margin-bottom:10px"></div>'+imgs+'<div class="hint">ছবিতে লং প্রেস করে পাতা আলাদা করেও সেভ করা যায়।</div>','<button class="gbtn" data-repsave="1">📄 PDF সেভ করো</button>')}
+async function repRun(){
+  if(repBusy)return;repBusy=true;var kind=repKind,anchor=repAnchor,tk=0;runs.forEach(function(r){tk+=r.k});var key=kind+anchor+'|'+runs.length+'|'+f1(tk),ai=repAI[key]||'',err='';
+  try{repView(1);
+    if(!ai&&canCoach()){repCtl=new AbortController();repView(2);try{var r=await callCoach(repPrompt(kind,anchor),function(){},repCtl.signal);ai=((r&&r.text)||'').trim();if(ai)repAI[key]=ai}catch(e){ai='';if(!(e&&(e.code==='cancelled'||e.code==='aborted'||e.name==='AbortError')))err=errMsg(e)}repCtl=null}
+    repView(3);await fontsReady();repPages=(kind==='w'?buildWeek:buildMonth)(ai);repPreview(err,!!ai)}
+  catch(e){shShow('রিপোর্ট','<div class="done"><div style="font-size:44px">😕</div><div style="font-size:17px;font-weight:700;margin:8px 0">রিপোর্ট বানানো যায়নি</div><div class="hint">একটু পরে আবার চেষ্টা করো।</div></div>','<button class="gbtn tl" data-shx="1">বন্ধ করো</button>')}
+  finally{repBusy=false}
+}
+function openReport(kind){repKind=kind;repAnchor=kind==='w'?W0:T0.slice(0,7);$('ov').classList.remove('open');repRun()}
+async function repSavePdf(){
+  var m=$('repmsg');function say(t,c){if(m){m.textContent=t;m.style.color=c||''}}
+  if(!repPages.length)return;
+  try{var bytes=pdfBytes(repPages.map(function(p){return p.cv}));browserSaveBlob('rajjjfx-'+(repKind==='w'?'weekly-':'monthly-')+repAnchor+'.pdf',new Blob([bytes],{type:'application/pdf'}));say('✓ PDF ডাউনলোড শুরু হয়েছে। না হলে পাতার ছবিতে লং প্রেস করে সেভ করো।','var(--teal)')}
+  catch(e){say('সেভ করা যায়নি। পাতার ছবিতে লং প্রেস করে সেভ করো।','var(--org)')}
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target,d=t.dataset||{},n,r,b;
+  if(d.pd){predD=+d.pd;render();return}
+  if(d.be){beD=+d.be;render();return}
+  if(d.id){askDel(d.id);return}
+  if(d.ydel){runs=runs.filter(function(x){return String(x.id)!==d.ydel});save();$('ov').classList.remove('open');render();return}
+  if(d.yclr){runs=[];save();$('ov').classList.remove('open');render();return}
+  if(t.id==='clr'){askClear();return}
+  if(t.id==='fab'){openSheet(null);return}
+  if(t.id==='sheet'){closeSheet();return}
+  if(d.cl||t.id==='ov'){$('ov').classList.remove('open');return}
+  if(d.card!==undefined){openCard(recCards[+d.card]);return}
+  if(d.rc){r=runs.find(function(x){return String(x.id)===d.rc});if(r)openCard(cardForRun(r));return}
+  if(d.bestsh){var D=+d.bestsh,br=null,bt=null;runs.forEach(function(x){if(x.k<D||NR(x))return;var s=x.m*60*D/x.k;if(bt===null||s<bt){bt=s;br=x}});if(br)openCard(cardForRun(br,D));return}
+  if(d.cal){shiftCal(+d.cal);return}
+  if(d.ft){ftype=d.ft;render();return}
+  if(d.lt!==undefined){listOpen=!listOpen;render();return}
+  if(t.id==='more'){showAll=!showAll;render();return}
+  if(t.id==='exp'){$('bk').value=JSON.stringify({v:2,runs:runs,goals:goals,shoes:shoes});$('bkm').textContent='কোড তৈরি। এবার "কপি" চাপো।';return}
+  if(t.id==='cpy'){var bk=$('bk');bk.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}try{if(navigator.clipboard)navigator.clipboard.writeText(bk.value)}catch(x){}$('bkm').textContent=ok?'কপি হয়েছে।':'কপি না হলে বাক্সের লেখায় লং প্রেস করে সব সিলেক্ট করে কপি করো।';return}
+  if(t.id==='imp'){var m='';try{var o=JSON.parse($('bk').value);if(!o||!Array.isArray(o.runs))throw 1;var have={};runs.forEach(function(x){have[String(x.id)]=1});var add2=0;o.runs.forEach(function(x){if(x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&isFinite(+x.k)&&+x.k>0&&isFinite(+x.m)&&+x.m>0){var id=x.id!==undefined&&x.id!==null?x.id:(Date.now()+Math.random());if(!have[String(id)]){have[String(id)]=1;runs.push({id:id,d:x.d,k:+x.k,m:+x.m,t:TY[x.t]?x.t:'easy',e:x.e>=1&&x.e<=10?+x.e:5});add2++}}});if(o.goals&&typeof o.goals==='object'){['r','k','m','dd'].forEach(function(gk){if(isFinite(+o.goals[gk])&&+o.goals[gk]>0)goals[gk]=gk==='r'?Math.round(+o.goals[gk]):+o.goals[gk]})}if(Array.isArray(o.shoes))o.shoes.forEach(function(s){if(s&&s.id!==undefined&&!shoes.some(function(z){return z.id===s.id}))shoes.push(s)});save();render();m=add2+'টা রান রিস্টোর হয়েছে।'}catch(x){m='কোডটা ঠিক নেই। পুরো কোড পেস্ট করেছ কিনা দেখো।'}var bm=$('bkm');if(bm)bm.textContent=m;return}
+  if(d.dz){curDesign=d.dz;paint();return}
+  if(d.bg){curBg=d.bg;paint();return}
+  if(d.mn){var dt=new Date(+curMonth.slice(0,4),+curMonth.slice(5)-1+(+d.mn),1);curMonth=iso(dt).slice(0,7);paint();return}
+  if(d.mc!==undefined){openMonth();return}
+  if(d.sc!==undefined){openStreak();return}
+  if(d.cdl!==undefined){cardDownload();return}
+  if(t.id==='coachbtn'){openCoach();return}
+  if(d.q!==undefined){ask(QUICK[+d.q]);return}
+  if(t.id==='csend'){var ci=$('cin');if(ci)ask(ci.value);return}
+  if(t.id==='cstop'){if(ctl)ctl.abort();return}
+  if(t.id==='cclr'&&!busy){chat=[];saveChat();renderMsgs();return}
+  if(t.id==='csave'){var u=($('curl').value||'').trim().replace(/\/+$/,'');if(!/^https:\/\/.+/.test(u)){$('cmsg').textContent='ঠিকানা https:// দিয়ে শুরু হতে হবে।';return}COACH_URL=u;try{localStorage.setItem('coach-url',u)}catch(x){}openCoach();return}
+  if(t.id==='curlreset'){COACH_URL='';try{localStorage.removeItem('coach-url')}catch(x){}setupScreen();return}
+  if(d.shot!==undefined){openShot();return}
+  if(d.shx!==undefined){$('shov').classList.remove('open');return}
+  if(d.shrm!==undefined){shFiles.splice(+d.shrm,1);shPick('');return}
+  if(d.shgo!==undefined){shGo();return}
+  if(d.shstop!==undefined){if(shCtl)shCtl.abort();return}
+  if(d.shback!==undefined){shPick('');return}
+  if(d.shagain!==undefined){shFiles=[];shots=[];shPick('');return}
+  if(d.shadd!==undefined){shAddRuns();return}
+  if(d.shtg!==undefined){var s=shots[+d.shtg];if(s){s.on=!s.on;shRe()}return}
+  if(d.shcard!==undefined){openCard(shRecs[+d.shcard]);return}
+  if(d.pdf){openReport(d.pdf);return}
+  if(d.repstop!==undefined){if(repCtl)repCtl.abort();return}
+  if(d.repsave!==undefined){repSavePdf();return}
+  if(d.repnav){var mv=+d.repnav;if(repKind==='w'){var na=add(repAnchor,7*mv);if(na>W0)return;repAnchor=na}else{var na2=iso(new Date(+repAnchor.slice(0,4),+repAnchor.slice(5)-1+mv,1)).slice(0,7);if(na2>T0.slice(0,7))return;repAnchor=na2}repRun();return}
+  if(!t.closest)return;
+  b=t.closest('[data-shop]');if(b&&!t.closest('button')){var s2=shots[+b.dataset.shop];if(s2){s2.open=!s2.open;shRe()}return}
+  var md=t.closest('[data-medal]');if(md){var c=cardForMedal(+md.dataset.medal);if(c)openCard(c);return}
+  if(t.closest('button'))return;
+  n=t.closest('[data-edit]');if(n)openSheet(n.dataset.edit);
+});
+document.addEventListener('input',function(e){if(e.target.id==='qq'){q=e.target.value.trim();$('rl').innerHTML=rowsHtml()}});
+document.addEventListener('change',function(e){
+  var t=e.target,d=t.dataset||{};
+  if(t.id==='shotin'){shAdd(t.files);return}
+  if(d.sd!==undefined){shots[+d.sd].d=t.value;shRe();return}
+  if(d.sk!==undefined){shots[+d.sk].k=+t.value;shRe();return}
+  if(d.tm!==undefined){shots[+d.tm].s=ptime(t.value);shRe();return}
+  if(d.sy!==undefined){shots[+d.sy].t=t.value;shRe();return}
+  var v=parseFloat(t.value);if(!(v>0))return;
+  if(t.id==='gr'){goals.r=Math.round(v);save();render()}
+  if(t.id==='gk'){goals.k=v;save();render()}
+  if(t.id==='gm'){goals.m=v;save();render()}
+  if(t.id==='gd'){goals.dd=v;save();render()}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.id==='cin'){ask(e.target.value);return}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-medal]')){e.preventDefault();var c=cardForMedal(+e.target.dataset.medal);if(c)openCard(c)}
+});
+$('e').addEventListener('input',function(){$('ev').textContent=this.value});
+$('f').addEventListener('submit',function(e){e.preventDefault();submitRun()});
+
+calM=T0.slice(0,7);
+$('d').value=T0;
+load();render();
+
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var b=$('inst');if(b)b.classList.add('on')});
+window.addEventListener('appinstalled',function(){deferredPrompt=null;var b=$('inst');if(b)b.classList.remove('on')});
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='instbtn'&&deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;var b=$('inst');if(b)b.classList.remove('on')}).catch(function(){})}});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
