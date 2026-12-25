@@ -1,7 +1,8 @@
 {
   "name": "rajjjfx tracker",
   "short_name": "rajjjfx tracker",
-  "description": "ব্যক্তিগত রানিং ট্র্যাকার অ্যাপ — সাপ্তাহিক ভলিউম, প্রেডিকশন, বেস্ট এফোর্টস, গোল রিং, শেয়ার কার্ড ও বাংলা PDF রিপোর্ট।",
+  "description": "rajjjfx tracker — সাপ্তাহিক ভলিউম, প্রেডিকশন, বেস্ট এফোর্টস, গোল রিং, শেয়ার কার্ড ও বাংলা PDF রিপোর্ট।",
+  "id": "./rajjjfx-tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

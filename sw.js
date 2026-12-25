@@ -1,8 +1,8 @@
-var CACHE_NAME = 'rajjjfx-runner-v5';
+var CACHE_NAME = 'rajjjfx-runner-v6';
 var CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
+  './manifest.json?v=6',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
@@ -38,8 +38,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
 
   var url = new URL(req.url);
-  // Network-first for navigation/HTML so updates arrive quickly when online
-  if (req.mode === 'navigate' || (url.origin === self.location.origin && (url.pathname.endsWith('/') || url.pathname.endsWith('.html')))) {
+  // Network-first for navigation/HTML/manifest so app name and updates arrive immediately when online
+  if (req.mode === 'navigate' || (url.origin === self.location.origin && (url.pathname.endsWith('/') || url.pathname.endsWith('.html') || url.pathname.endsWith('manifest.json')))) {
     e.respondWith(
       fetch(req).then(function (res) {
         if (res && res.ok) {
