@@ -1,4 +1,4 @@
-var CACHE_NAME = 'rajjjfx-runner-v1';
+var CACHE_NAME = 'rajjjfx-runner-v2';
 var CORE_ASSETS = [
   './',
   './index.html',
