@@ -414,7 +414,7 @@ async function cardDownload(){
 
 var sampleFn=null,chat=[],ctl=null,busy=false,QUICK=['এই সপ্তাহটা কেমন গেল?','আগামী সপ্তাহের রানিং প্ল্যান দাও','আমার পেস কি ভালো হচ্ছে?','ভলিউম কি বেশি দ্রুত বাড়ছে? ইনজুরির ঝুঁকি আছে?','আমার পরের গোল কী হওয়া উচিত?'];
 try{var ch=JSON.parse(localStorage.getItem(CK));chat=Array.isArray(ch)?ch:[]}catch(e){}
-var COACH_URL='';try{COACH_URL=localStorage.getItem('coach-url')||''}catch(e){}
+var DEFAULT_COACH_URL='https://rajjj4x.micalolise.workers.dev';var COACH_URL=DEFAULT_COACH_URL;try{COACH_URL=localStorage.getItem('coach-url')||DEFAULT_COACH_URL}catch(e){}
 function canCoach(){return !!(sampleFn||COACH_URL)}
 async function callCoach(p,onText,signal){
   if(sampleFn)return sampleFn(p,{cache:false,signal:signal,onText:onText});
