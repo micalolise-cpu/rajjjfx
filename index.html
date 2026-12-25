@@ -2,13 +2,13 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>রানিং ট্র্যাকার প্রো</title>
-<meta name="description" content="রানিং ট্র্যাকার প্রো — ব্যক্তিগত রানিং ট্র্যাকার অ্যাপ (rajjjfx)। সাপ্তাহিক ভলিউম, প্রেডিকশন, বেস্ট এফোর্টস, গোল রিং, শেয়ার কার্ড ও বাংলা PDF রিপোর্ট।">
+<title>rajjjfx tracker</title>
+<meta name="description" content="rajjjfx tracker — ব্যক্তিগত রানিং ট্র্যাকার অ্যাপ। সাপ্তাহিক ভলিউম, প্রেডিকশন, বেস্ট এফোর্টস, গোল রিং, শেয়ার কার্ড ও বাংলা PDF রিপোর্ট।">
 <meta name="theme-color" content="#080C11">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="রানিং ট্র্যাকার">
+<meta name="apple-mobile-web-app-title" content="rajjjfx tracker">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -123,7 +123,7 @@ textarea{width:100%;font:inherit;font-size:14px;padding:9px;border:1px solid var
 <body>
 <div class="blob b1"></div><div class="blob b2"></div>
 <main>
-<h1><i></i>রানিং ট্র্যাকার প্রো</h1>
+<h1><i></i>rajjjfx tracker</h1>
 <div class="inst" id="inst"><span>📲 ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে রাখো</span><button type="button" id="instbtn">ইনস্টল</button></div>
 <div id="app"></div>
 </main>
@@ -515,7 +515,7 @@ function pgNew(){var cv=document.createElement('canvas');cv.width=1240;cv.height
 function pgHead(x,title,sub,first){var g=x.createLinearGradient(0,0,1240,0);g.addColorStop(0,'#0f766e');g.addColorStop(.5,'#2563eb');g.addColorStop(1,'#7c3aed');x.fillStyle=g;
   if(first){x.fillRect(0,0,1240,220);rtx(x,title,70,112,'700 62px '+RF,'#fff');rtx(x,sub,70,168,'500 32px '+RF,'rgba(255,255,255,.9)');rtx(x,'rajjjfx',1170,112,'700 44px '+RS,'#fff','right')}
   else{x.fillRect(0,0,1240,84);rtx(x,title,70,56,'700 32px '+RF,'#fff');rtx(x,'rajjjfx',1170,56,'700 30px '+RS,'#fff','right')}}
-function pgFoot(x,n,t){rtx(x,'rajjjfx · রানিং ট্র্যাকার',70,1714,'400 24px '+RF,RC.mute);rtx(x,n+' / '+t,1170,1714,'400 24px '+RS,RC.mute,'right')}
+function pgFoot(x,n,t){rtx(x,'rajjjfx tracker',70,1714,'400 24px '+RF,RC.mute);rtx(x,n+' / '+t,1170,1714,'400 24px '+RS,RC.mute,'right')}
 function mkS(title){var S={pages:[],P:null,x:null,y:0,title:title};S.np=function(first,t,s){var P=pgNew();S.pages.push(P);S.P=P;S.x=P.x;pgHead(P.x,first?t:S.title,first?s:'',!!first);S.y=first?0:150};return S}
 function statCard(x,X,Y,W,H,label,val,d){rect(x,X,Y,W,H,22,RC.bg);rtx(x,label,X+26,Y+46,'500 26px '+RF,RC.mute);rtx(x,val,X+26,Y+108,'700 50px '+RS);if(d)rtx(x,d.t,X+26,Y+H-24,'600 26px '+RF,d.c)}
 function pbar(x,X,Y,W,label,val,goal,col){var p=goal>0?Math.min(1,parseFloat(val)/goal):0,done=goal>0&&parseFloat(val)>=goal;rtx(x,label,X,Y,'500 28px '+RF);rtx(x,(done?'✓ ':'')+val+' / '+goal,X+W,Y,'600 28px '+RS,done?RC.teal:RC.ink,'right');rect(x,X,Y+18,W,22,11,RC.line);if(p>0)rect(x,X,Y+18,Math.max(22,W*p),22,11,col)}
