@@ -118,12 +118,21 @@ textarea{width:100%;font:inherit;font-size:14px;padding:9px;border:1px solid var
 .rd{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.7}.ra{display:flex;flex:none}.ic{background:none;font-size:20px;padding:8px 7px;border-radius:8px}
 .mdl{position:relative;cursor:pointer}.mdl em{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px;opacity:.85}
 .inst{display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(25,211,181,.12);border:1px solid var(--teal);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}.inst.on{display:flex}.inst button{background:linear-gradient(135deg,var(--teal),var(--blue));color:#06121A;font-weight:700;padding:7px 14px;border-radius:20px;font-size:13px;white-space:nowrap}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}.toprow h1{margin:0}
+.gbtn-sm{background:linear-gradient(135deg,var(--teal),var(--blue));color:#06121A;font-weight:700;padding:7px 14px;border-radius:20px;font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;box-shadow:0 4px 14px rgba(25,211,181,.28)}
+#gpsov{z-index:25}
+.gps-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:12px;background:var(--card);border:1px solid var(--line);color:var(--mute)}.gps-pill.ok{border-color:var(--teal);color:var(--teal)}.gps-pill.bad{border-color:var(--org);color:var(--org)}
+.gps-hero{text-align:center;padding:10px 0 6px}.gps-km{font-size:64px;font-weight:700;line-height:1}.gps-km small{font-size:18px;color:var(--mute);font-weight:500}
+.gps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.gps-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.gps-box b{display:block;font-size:20px}.gps-box span{font-size:12px;color:var(--mute)}
+.gps-map{width:100%;height:210px;border-radius:14px;border:1px solid var(--line);background:#0B1118;display:block;margin:8px 0}
+.gps-ctrl{display:flex;gap:10px}.gps-ctrl .gbtn{flex:1}
+.gps-splits{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.gps-splits h3{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:500}
 </style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div>
 <main>
-<h1><i></i>rajjjfx tracker</h1>
+<div class="toprow"><h1><i></i>rajjjfx tracker</h1><button type="button" class="gbtn-sm" data-gps="1">📍 GPS রান</button></div>
 <div class="inst" id="inst"><span>📲 ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে রাখো</span><button type="button" id="instbtn">ইনস্টল</button></div>
 <div id="app"></div>
 </main>
@@ -137,10 +146,12 @@ textarea{width:100%;font:inherit;font-size:14px;padding:9px;border:1px solid var
 <div class="w"><label for="t">রানের ধরন</label><select id="t"><option value="easy">ইজি</option><option value="tempo">টেম্পো</option><option value="long">লং রান</option><option value="race">রেস</option><option value="workout">ওয়ার্কআউট</option><option value="interval">ইন্টারভাল</option></select></div>
 <div class="w"><label for="e">কষ্ট কেমন লাগল: <b id="ev">5</b>/10</label><input type="range" id="e" min="1" max="10" value="5"></div>
 <button class="save" type="submit">রান সেভ করো</button>
+<button class="link w" type="button" data-gps="1">📍 লাইভ GPS দিয়ে রান ট্র্যাক করো</button>
 <button class="link w" type="button" data-shot="1">📷 স্ক্রিনশট থেকে যোগ করো</button>
 </form></div>
 
 <div class="shov" id="shov"></div>
+<div class="shov" id="gpsov"></div>
 <div class="sheet" id="ov"><div class="ovb" id="ovb"></div></div>
 <script>
 var KEY='runs-v2',GK='goals-v2',SK='shoes-v2',CK='coach-v1';
@@ -735,6 +746,197 @@ $('f').addEventListener('submit',function(e){e.preventDefault();submitRun()});
 calM=T0.slice(0,7);
 $('d').value=T0;
 load();render();
+
+var GPSK='gps-draft-v1',gps={state:'idle',km:0,ms:0,t0:0,pts:[],splits:[],last:null,maxSpd:0,curPace:0,acc:null,err:'',mapOn:true,wakeOn:true,fin:false,watchId:null,timerId:null,wakeLock:null};
+var gpsTiles={};
+function gpsHav(a,b,c,d){var R=6371,r=Math.PI/180,dLat=(c-a)*r,dLon=(d-b)*r,x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dLon/2)*Math.sin(dLon/2);return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+function gpsElapsedMs(){return gps.ms+(gps.state==='run'&&gps.t0?(Date.now()-gps.t0):0)}
+function gpsSaveDraft(){try{if(gps.km>0||gps.ms>0||gps.state==='run'||gps.state==='pause'){localStorage.setItem(GPSK,JSON.stringify({km:gps.km,ms:gpsElapsedMs(),pts:gps.pts.slice(-600),splits:gps.splits,maxSpd:gps.maxSpd,t:Date.now()}))}else localStorage.removeItem(GPSK)}catch(e){}}
+function gpsClearDraft(){try{localStorage.removeItem(GPSK)}catch(e){}}
+function gpsLoadDraft(){try{var d=JSON.parse(localStorage.getItem(GPSK));return d&&typeof d.km==='number'?d:null}catch(e){return null}}
+async function gpsAcquireWake(){if(!gps.wakeOn||!('wakeLock' in navigator)||gps.wakeLock)return;try{gps.wakeLock=await navigator.wakeLock.request('screen');gps.wakeLock.addEventListener('release',function(){gps.wakeLock=null})}catch(e){}}
+function gpsReleaseWake(){if(gps.wakeLock){try{gps.wakeLock.release()}catch(e){}gps.wakeLock=null}}
+function gpsStopWatch(){if(gps.watchId!==null&&navigator.geolocation){try{navigator.geolocation.clearWatch(gps.watchId)}catch(e){}gps.watchId=null}if(gps.timerId){clearInterval(gps.timerId);gps.timerId=null}gpsReleaseWake()}
+function gpsCalcCurPace(){
+  var n=gps.pts.length;if(n<2)return 0;
+  var last=gps.pts[n-1],i=n-2,d=0;
+  while(i>=0){d+=gpsHav(gps.pts[i].a,gps.pts[i].o,gps.pts[i+1].a,gps.pts[i+1].o);if(last.t-gps.pts[i].t>=12000&&d>=0.015)break;i--}
+  var dt=(last.t-gps.pts[Math.max(0,i)].t)/60000;
+  return(d>=0.015&&dt>0)?(dt/d):0;
+}
+function gpsAcceptPoint(pt){
+  gps.acc=pt.acc;gps.err='';
+  if(pt.acc>35)return false;
+  if(gps.state!=='run'){gps.last=pt;return false}
+  if(!gps.last){gps.last=pt;gps.pts.push(pt);drawGpsMap();return true}
+  var dk=gpsHav(gps.last.a,gps.last.o,pt.a,pt.o),dt=(pt.t-gps.last.t)/1000;
+  if(dk<0.004)return false;
+  if(dt>0&&(dk*1000/dt)>12)return false;
+  gps.km+=dk;
+  if(dt>=1&&dk>=0.005){var spd=dk/(dt/3600);if(spd<=35&&spd>gps.maxSpd)gps.maxSpd=spd}
+  gps.last=pt;gps.pts.push(pt);gps.curPace=gpsCalcCurPace();
+  var nextKm=gps.splits.length+1;
+  if(gps.km>=nextKm){var totSec=Math.round(gpsElapsedMs()/1000),prevSec=gps.splits.length?gps.splits[gps.splits.length-1].totalSec:0,spSec=Math.max(1,totSec-prevSec);gps.splits.push({km:nextKm,splitSec:spSec,totalSec:totSec})}
+  gpsSaveDraft();gpsPaintStats();drawGpsMap();return true;
+}
+function gpsOnPos(p){var c=p.coords||{};if(typeof c.latitude!=='number'||typeof c.longitude!=='number')return;gpsAcceptPoint({a:c.latitude,o:c.longitude,acc:Math.round(c.accuracy||99),t:p.timestamp||Date.now()});gpsPaintSignal()}
+function gpsOnErr(e){gps.err=(e&&e.code===1)?'লোকেশন অনুমতি দেওয়া হয়নি। ব্রাউজার সেটিংস থেকে Location Allow করো।':(e&&e.code===2)?'GPS সিগন্যাল পাওয়া যাচ্ছে না। খোলা জায়গায় গিয়ে চেষ্টা করো।':'GPS খুঁজতে সময় লাগছে…';gpsPaintSignal()}
+function gpsStartWatch(){
+  if(!('geolocation' in navigator)){gps.err='এই ব্রাউজারে GPS সাপোর্ট নেই।';gpsPaintSignal();return}
+  gpsStopWatch();
+  gps.watchId=navigator.geolocation.watchPosition(gpsOnPos,gpsOnErr,{enableHighAccuracy:true,maximumAge:1000,timeout:10000});
+  gps.timerId=setInterval(function(){if(gps.state==='run')gpsPaintStats()},1000);
+  if(gps.state==='run')gpsAcquireWake();
+}
+function gpsStart(){
+  if(gps.state==='idle'){gps.km=0;gps.ms=0;gps.pts=[];gps.splits=[];gps.last=null;gps.maxSpd=0;gps.curPace=0;gps.fin=false}
+  gps.t0=Date.now();gps.state='run';gpsRender();gpsStartWatch();gpsSaveDraft();
+}
+function gpsPause(){
+  if(gps.state!=='run')return;
+  gps.ms+=Date.now()-gps.t0;gps.t0=0;gps.state='pause';gps.last=null;gpsReleaseWake();gpsSaveDraft();gpsRender();
+}
+function gpsFinish(){
+  if(gps.state==='run'){gps.ms+=Date.now()-gps.t0;gps.t0=0}
+  gps.state='pause';gps.fin=true;gpsStopWatch();gpsRender();
+}
+function gpsSaveRun(){
+  var sec=Math.round(gpsElapsedMs()/1000),k=f2(gps.km);
+  if(!(k>=0.05)||!(sec>=10)){gpsClearDraft();gpsReset();$('gpsov').classList.remove('open');return}
+  var o={id:Date.now()+Math.random(),d:T0,k:k,m:sec/60,t:($('gpst')?$('gpst').value:'easy')||'easy',e:+($('gpse')?$('gpse').value:5)||5};
+  var old=runs.slice();runs.push(o);save();render();gpsClearDraft();gpsReset();$('gpsov').classList.remove('open');
+  var rc=recs(o,old);if(rc.length)showRecs(rc);
+}
+function gpsReset(){gpsStopWatch();gps.state='idle';gps.km=0;gps.ms=0;gps.t0=0;gps.pts=[];gps.splits=[];gps.last=null;gps.maxSpd=0;gps.curPace=0;gps.fin=false;gps.err=''}
+function gpsPaintSignal(){
+  var el=$('gpssig');if(!el)return;
+  if(gps.err){el.className='gps-pill bad';el.textContent='⚠ '+gps.err;return}
+  if(gps.acc===null){el.className='gps-pill';el.textContent='📡 GPS খুঁজছে…';return}
+  if(gps.acc<=20){el.className='gps-pill ok';el.textContent='🛰 GPS ভালো (±'+gps.acc+'m)';return}
+  if(gps.acc<=35){el.className='gps-pill';el.textContent='🛰 GPS ঠিকঠাক (±'+gps.acc+'m)';return}
+  el.className='gps-pill bad';el.textContent='⚠ সিগন্যাল দুর্বল (±'+gps.acc+'m)';
+}
+function gpsPaintStats(){
+  var sec=Math.round(gpsElapsedMs()/1000),avg=gps.km>=0.02?pc(gps.km,sec/60):'–',cur=gps.curPace>0?ft(gps.curPace*60):'–';
+  if($('gkm'))$('gkm').textContent=gps.km.toFixed(2);
+  if($('gtm'))$('gtm').textContent=ft(sec);
+  if($('gap'))$('gap').textContent=avg;
+  if($('gcp'))$('gcp').textContent=cur;
+  if($('gsp'))$('gsp').textContent=gps.maxSpd.toFixed(1);
+  var sp=$('gsplits');
+  if(sp){sp.innerHTML=gps.splits.length?'<h3>কিলোমিটার স্প্লিট</h3>'+gps.splits.slice().reverse().map(function(s){return'<div class="drow"><span>'+s.km+'K</span><b class="num">'+ft(s.splitSec)+' <small style="color:var(--mute);font-weight:400">('+ft(s.totalSec)+')</small></b></div>'}).join(''):''}
+}
+function drawGpsMap(){
+  var cv=$('gpscv');if(!cv||!cv.getContext)return;
+  var W=cv.width=640,H=cv.height=360,x=cv.getContext('2d');
+  x.fillStyle='#0B1118';x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,0.06)';x.lineWidth=1;
+  var i;for(i=40;i<W;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}
+  for(i=40;i<H;i+=40){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
+  var pts=gps.pts;
+  if(!pts.length){
+    if(gps.last)pts=[gps.last];
+    else{x.fillStyle='#8A9BA6';x.font="500 22px 'Hind Siliguri',sans-serif";x.textAlign='center';x.fillText('দৌড় শুরু করলে এখানে রুট দেখা যাবে',W/2,H/2);return}
+  }
+  var minA=pts[0].a,maxA=pts[0].a,minO=pts[0].o,maxO=pts[0].o;
+  pts.forEach(function(p){if(p.a<minA)minA=p.a;if(p.a>maxA)maxA=p.a;if(p.o<minO)minO=p.o;if(p.o>maxO)maxO=p.o});
+  var cA=(minA+maxA)/2,cO=(minO+maxO)/2,cosLat=Math.cos(cA*Math.PI/180)||1;
+  var spanO=Math.max(0.002,(maxO-minO)*cosLat),spanA=Math.max(0.002,maxA-minA);
+  var sc=Math.min((W-80)/spanO,(H-80)/spanA);
+  var toXY=function(p){return[W/2+(p.o-cO)*cosLat*sc,H/2-(p.a-cA)*sc]};
+
+  if(gps.mapOn&&typeof navigator!=='undefined'&&navigator.onLine!==false&&typeof Image!=='undefined'){
+    var z=16,worldPx=256*Math.pow(2,z);
+    var pxPerDegLat=worldPx/360/cosLat;
+    var zoomScale=sc/pxPerDegLat;
+    while(zoomScale<0.6&&z>11){z--;worldPx=256*Math.pow(2,z);pxPerDegLat=worldPx/360/cosLat;zoomScale=sc/pxPerDegLat}
+    var n=Math.pow(2,z),latRad=cA*Math.PI/180;
+    var cxTile=(cO+180)/360*n,cyTile=(1-Math.log(Math.tan(latRad)+1/Math.cos(latRad))/Math.PI)/2*n;
+    var tilePx=256*zoomScale;
+    var tx0=Math.floor(cxTile-(W/2)/tilePx),tx1=Math.floor(cxTile+(W/2)/tilePx);
+    var ty0=Math.floor(cyTile-(H/2)/tilePx),ty1=Math.floor(cyTile+(H/2)/tilePx);
+    var tx,ty;
+    for(tx=tx0;tx<=tx1;tx++){
+      for(ty=ty0;ty<=ty1;ty++){
+        if(ty<0||ty>=n)continue;
+        var wx=((tx%n)+n)%n,key=z+'/'+wx+'/'+ty,dx=W/2+(tx-cxTile)*tilePx,dy=H/2+(ty-cyTile)*tilePx;
+        if(!gpsTiles[key]){
+          var im=new Image();im.crossOrigin='anonymous';
+          im.onload=(function(img){return function(){img._ok=true;drawGpsMap()}})(im);
+          im.src='https://tile.openstreetmap.org/'+key+'.png';
+          gpsTiles[key]=im;
+        }
+        var tile=gpsTiles[key];
+        if(tile&&tile._ok){x.save();x.globalAlpha=0.55;x.drawImage(tile,dx,dy,tilePx+1,tilePx+1);x.restore()}
+      }
+    }
+  }
+
+  if(pts.length>1){
+    var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#19D3B5');g.addColorStop(1,'#4C8DFF');
+    x.strokeStyle=g;x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.beginPath();
+    pts.forEach(function(p,idx){var xy=toXY(p);if(idx===0)x.moveTo(xy[0],xy[1]);else x.lineTo(xy[0],xy[1])});
+    x.stroke();
+  }
+  var p0=toXY(pts[0]),pN=toXY(pts[pts.length-1]);
+  x.fillStyle='#9BE15D';x.beginPath();x.arc(p0[0],p0[1],7,0,6.2832);x.fill();
+  x.fillStyle='rgba(25,211,181,0.28)';x.beginPath();x.arc(pN[0],pN[1],16,0,6.2832);x.fill();
+  x.fillStyle='#19D3B5';x.beginPath();x.arc(pN[0],pN[1],8,0,6.2832);x.fill();
+  x.strokeStyle='#fff';x.lineWidth=2.5;x.stroke();
+}
+function gpsRender(){
+  var body='',foot='';
+  if(gps.fin){
+    var sec=Math.round(gpsElapsedMs()/1000),canSave=gps.km>=0.05&&sec>=10;
+    body='<div class="gps-hero"><div class="gps-km num">'+gps.km.toFixed(2)+' <small>কিমি</small></div><div class="hint" style="font-size:14px">সময়: <b class="num">'+ft(sec)+'</b> · গড় পেস: <b class="num">'+(gps.km>=0.02?pc(gps.km,sec/60):'–')+'/কিমি</b> · ম্যাক্স: <b class="num">'+gps.maxSpd.toFixed(1)+' km/h</b></div></div>'+
+    (canSave?'<div style="margin-top:12px"><label for="gpst">রানের ধরন</label><select id="gpst"><option value="easy">ইজি</option><option value="tempo">টেম্পো</option><option value="long">লং রান</option><option value="race">রেস</option><option value="workout">ওয়ার্কআউট</option><option value="interval">ইন্টারভাল</option></select></div><div style="margin-top:10px"><label for="gpse">কষ্ট কেমন লাগল: <b id="gpsev">5</b>/10</label><input type="range" id="gpse" min="1" max="10" value="5"></div>':'<div class="warn" style="margin-top:14px">সেভ করতে অন্তত ০.০৫ কিমি (৫০ মিটার) এবং ১০ সেকেন্ডের বেশি ট্র্যাক করতে হবে।</div>')+
+    '<div class="gps-splits" id="gsplits"></div>';
+    foot='<div class="gps-ctrl">'+(canSave?'<button class="gbtn tl" data-gpssave="1">✓ রান সেভ করো</button>':'')+'<button class="gbtn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" data-gpsback="1">ফিরে যাও</button><button class="gbtn" style="background:rgba(255,77,141,.18);color:var(--pink);border:1px solid var(--pink)" data-gpsdrop="1">বাতিল</button></div>';
+  }else{
+    body='<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="gps-pill" id="gpssig">📡 GPS খুঁজছে…</span><div style="display:flex;gap:6px"><button class="chip'+(gps.mapOn?' on':'')+'" style="--c:var(--teal)" data-gpsmap="1">🗺 ম্যাপ</button><button class="chip'+(gps.wakeOn?' on':'')+'" style="--c:var(--gold)" data-gpswake="1">🔆 স্ক্রিন</button></div></div>'+
+    '<div class="gps-hero"><div class="gps-km num"><span id="gkm">0.00</span> <small>কিমি</small></div></div>'+
+    '<div class="gps-grid"><div class="gps-box"><b class="num" id="gtm">0:00</b><span>সময়</span></div><div class="gps-box"><b class="num" id="gap">–</b><span>গড় পেস/কিমি</span></div><div class="gps-box"><b class="num" id="gcp">–</b><span>বর্তমান পেস</span></div></div>'+
+    '<canvas class="gps-map" id="gpscv" width="640" height="360"></canvas>'+
+    '<div class="hint" style="display:flex;justify-content:space-between"><span>ম্যাক্স স্পিড: <b class="num" id="gsp">0.0</b> km/h</span><span>দৌড়ের সময় স্ক্রিন খোলা রাখো</span></div>'+
+    '<div class="gps-splits" id="gsplits"></div>';
+    if(gps.state==='idle')foot='<button class="gbtn tl" data-gpsstart="1">▶ রান শুরু করো</button>';
+    else if(gps.state==='run')foot='<div class="gps-ctrl"><button class="gbtn" style="background:var(--gold);color:#06121A" data-gpspause="1">⏸ পজ করো</button><button class="gbtn" data-gpsfin="1">⏹ শেষ করো</button></div>';
+    else foot='<div class="gps-ctrl"><button class="gbtn tl" data-gpsstart="1">▶ আবার চালু করো</button><button class="gbtn" data-gpsfin="1">⏹ শেষ করো</button></div>';
+  }
+  $('gpsov').innerHTML='<div class="shh"><b>📍 লাইভ GPS ট্র্যাকার</b><button data-gpsx="1" aria-label="বন্ধ করো">✕</button></div><div class="shb">'+body+'</div><div class="shf">'+foot+'</div>';
+  $('gpsov').classList.add('open');
+  gpsPaintSignal();gpsPaintStats();drawGpsMap();
+}
+function openGps(){
+  $('sheet').classList.remove('open');
+  var draft=gps.state==='idle'?gpsLoadDraft():null;
+  if(draft&&draft.km>0){gps.km=draft.km;gps.ms=draft.ms||0;gps.pts=draft.pts||[];gps.splits=draft.splits||[];gps.maxSpd=draft.maxSpd||0;gps.state='pause'}
+  gpsRender();
+  if(gps.state==='idle')gpsStartWatch();
+}
+function closeGps(){
+  if(gps.state==='run'||gps.km>=0.05){
+    $('ovb').innerHTML='<h2>GPS ট্র্যাকার বন্ধ করবে?</h2><div class="hint" style="font-size:14px">এখনো '+gps.km.toFixed(2)+' কিমি ট্র্যাক করা আছে।</div><div style="display:flex;gap:8px;margin-top:14px"><button class="save" style="flex:1;background:linear-gradient(135deg,#FF7A2F,#FF4D8D);color:#fff" data-gpsdrop="1">হ্যাঁ, মুছে বন্ধ করো</button><button class="save" style="flex:1;background:var(--bg);color:var(--ink);border:1px solid var(--line)" data-cl="1">না, চালু থাক</button></div>';
+    $('ov').classList.add('open');return;
+  }
+  gpsReset();$('gpsov').classList.remove('open');
+}
+
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&gps.state==='run')gpsAcquireWake()});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='gpse'&&$('gpsev'))$('gpsev').textContent=e.target.value});
+document.addEventListener('click',function(e){
+  var d=e.target&&e.target.dataset;if(!d)return;
+  if(d.gps!==undefined){openGps();return}
+  if(d.gpsx!==undefined){closeGps();return}
+  if(d.gpsstart!==undefined){gpsStart();return}
+  if(d.gpspause!==undefined){gpsPause();return}
+  if(d.gpsfin!==undefined){gpsFinish();return}
+  if(d.gpsback!==undefined){gps.fin=false;gpsRender();gpsStartWatch();return}
+  if(d.gpssave!==undefined){gpsSaveRun();return}
+  if(d.gpsdrop!==undefined){$('ov').classList.remove('open');gpsClearDraft();gpsReset();$('gpsov').classList.remove('open');return}
+  if(d.gpsmap!==undefined){gps.mapOn=!gps.mapOn;gpsRender();return}
+  if(d.gpswake!==undefined){gps.wakeOn=!gps.wakeOn;if(gps.wakeOn&&gps.state==='run')gpsAcquireWake();else gpsReleaseWake();gpsRender();return}
+});
 
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var b=$('inst');if(b)b.classList.add('on')});
